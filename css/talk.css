@@ -1,0 +1,123 @@
+/* =========================================================
+   "Let's talk" popup — one floating card on every screen size
+   ========================================================= */
+.talk-lock, .talk-lock body { overflow: hidden; }
+.talk { position: fixed; inset: 0; z-index: 210; display: grid; place-items: center; padding: 24px; visibility: hidden; }
+.talk.is-open { visibility: visible; }
+.talk__backdrop { position: absolute; inset: 0; background: rgba(20, 16, 10, .45); backdrop-filter: blur(4px); opacity: 0; transition: opacity .35s var(--ease-out); }
+.talk.is-open .talk__backdrop { opacity: 1; }
+.talk__panel {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(20px, 1rem + 2vw, 40px);
+  width: min(900px, 100%); max-height: calc(100dvh - 48px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none;
+  padding: clamp(24px, 1rem + 2vw, 40px); border-radius: 28px; background: var(--cream);
+  box-shadow: 0 40px 80px -30px rgba(40, 30, 10, .55);
+  opacity: 0; transform: translateY(24px) scale(.97); transition: opacity .35s var(--ease-out), transform .45s var(--ease-out);
+}
+.talk__panel::-webkit-scrollbar { display: none; }
+.talk.is-open .talk__panel { opacity: 1; transform: none; }
+.talk__close { position: absolute; right: 16px; top: 16px; z-index: 2; width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--ink); background: var(--cream); color: var(--ink); display: grid; place-items: center; cursor: pointer; transition: background-color .25s, border-color .25s, transform .3s var(--ease-out); }
+.talk__close svg { width: 16px; height: 16px; }
+.talk__close:hover { background: var(--amber); border-color: var(--amber); transform: rotate(90deg); }
+
+/* left column */
+.talk__intro { position: relative; }
+.talk__eyebrow { display: flex; align-items: center; gap: 12px; font: 600 12px/1 var(--f-body); letter-spacing: .18em; text-transform: uppercase; color: var(--orange-text); }
+.talk__eyebrow::before { content: ""; width: 28px; height: 1.5px; background: currentColor; }
+.talk__title { margin-top: 12px; padding-right: 8px; font: 700 clamp(1.5rem, 1.1rem + 1.3vw, 2.15rem)/1.12 var(--f-display); letter-spacing: -.02em; }
+.talk__lead { margin-top: 10px; font-size: 15px; line-height: 1.6; color: var(--ink-soft); }
+.talk__ways { display: grid; gap: 8px; margin-top: 18px; }
+.talk__ways li { position: relative; }
+.talk__way { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 16px; background: var(--paper); color: var(--ink); transition: background-color .25s, transform .3s var(--ease-out); }
+.talk__way:hover { background: #fff; transform: translateY(-1px); }
+.talk__icon { flex: none; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--amber-soft); color: var(--rust); }
+.talk__icon svg { width: 19px; height: 19px; }
+.talk__text { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.talk__text b { font: 600 11.5px/1 var(--f-body); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
+.talk__text span { font-weight: 500; font-size: 14.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.talk__copy { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font: 600 12.5px/1 var(--f-body); padding: .6em .95em; border-radius: 999px; border: 1.5px solid var(--ink); background: var(--cream); color: var(--ink); cursor: pointer; transition: background-color .25s, border-color .25s; }
+.talk__copy { display: inline-flex; align-items: center; gap: 5px; }
+.talk__copy svg { width: 14px; height: 14px; }
+.talk__copy:hover, .talk__copy.is-copied { background: var(--amber); border-color: var(--amber); }
+.talk__ways li:first-child .talk__way { padding-right: 78px; }
+
+/* the mail buddy */
+.buddy { display: block; width: clamp(120px, 6rem + 4vw, 168px); height: auto; margin: -6px 0 6px -8px; overflow: visible; }
+.buddy * { transform-box: fill-box; }
+.buddy__body { transform-origin: 50% 100%; animation: buddy-bob 2.6s ease-in-out infinite; }
+.buddy__eyes { transform-origin: 50% 50%; animation: buddy-blink 4.2s infinite; }
+.buddy__arm--r { transform-origin: 0% 100%; animation: buddy-wave 1.8s ease-in-out infinite; }
+.buddy__arm--l { transform-origin: 100% 100%; animation: buddy-wave-l 2.6s ease-in-out infinite; }
+.buddy__heart { transform-origin: 50% 100%; animation: buddy-heart 2.6s ease-in-out infinite; }
+.buddy__shadow { transform-origin: 50% 50%; animation: buddy-shadow 2.6s ease-in-out infinite; }
+.buddy__plane { transform-box: view-box; animation: buddy-plane 6s ease-in-out infinite; }
+@keyframes buddy-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes buddy-shadow { 0%, 100% { transform: scaleX(1); opacity: .1; } 50% { transform: scaleX(.85); opacity: .06; } }
+@keyframes buddy-blink { 0%, 44%, 50%, 100% { transform: scaleY(1); } 47% { transform: scaleY(.1); } }
+@keyframes buddy-wave { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-18deg); } 50% { transform: rotate(6deg); } 75% { transform: rotate(-14deg); } }
+@keyframes buddy-wave-l { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(8deg); } }
+@keyframes buddy-heart { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-3px) scale(1.12); } }
+@keyframes buddy-plane {
+  0%   { transform: translate(8px, 50px) rotate(-30deg); }
+  25%  { transform: translate(55px, 12px) rotate(-6deg); }
+  50%  { transform: translate(140px, 22px) rotate(18deg); }
+  62%  { transform: translate(158px, 44px) rotate(70deg); }
+  75%  { transform: translate(120px, 8px) rotate(200deg); }
+  88%  { transform: translate(40px, 18px) rotate(170deg); }
+  100% { transform: translate(8px, 50px) rotate(330deg); }
+}
+/* on send: the plane shoots off, the buddy jumps */
+.talk.is-sent .buddy__plane { animation: buddy-send 1.1s cubic-bezier(.5, 0, .75, 0) forwards; }
+.talk.is-sent .buddy__body { animation: buddy-jump .7s cubic-bezier(.3, 1.6, .5, 1) 2; }
+@keyframes buddy-send { 0% { transform: translate(80px, 20px) rotate(-10deg); opacity: 1; } 100% { transform: translate(420px, -160px) rotate(-25deg) scale(.6); opacity: 0; } }
+@keyframes buddy-jump { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-16px) scaleY(1.04); } }
+
+/* right column: the form */
+.talk__form { display: grid; gap: 12px; align-content: start; margin-top: 30px; padding: clamp(18px, 1rem + 1vw, 24px); border-radius: 22px; background: #fff; }
+.talk__field { display: grid; gap: 6px; }
+.talk__field span { font: 600 13px/1 var(--f-body); color: var(--ink); }
+.talk__field input, .talk__field textarea { width: 100%; font: 400 15px/1.5 var(--f-body); padding: .7em .95em; border-radius: 12px; border: 1.5px solid rgba(10,10,10,.14); background: var(--paper); color: var(--ink); resize: none; transition: border-color .2s, box-shadow .2s; }
+.talk__field input:focus, .talk__field textarea:focus { outline: none; border-color: var(--orange); box-shadow: 0 0 0 3px rgba(226, 103, 43, .18); }
+.talk__field [aria-invalid="true"] { border-color: #c4361a; }
+.talk__error { font-size: 13px; color: #c4361a; }
+.talk__send { justify-content: center; width: 100%; }
+.talk__note { font-size: 12px; text-align: center; color: var(--ink-soft); }
+.talk__done { grid-column: 1 / -1; padding: 12px 16px; border-radius: 14px; background: var(--amber-soft); font-size: 14px; color: var(--ink); }
+.talk__done a { font-weight: 600; text-decoration: underline; }
+
+/* tablet: same two-column card, a little tighter */
+@media (max-width: 900px) {
+  .talk__panel { width: min(720px, 100%); gap: 20px; padding: 26px; }
+  .talk__lead { font-size: 14px; }
+  .talk__text span { font-size: 13.5px; }
+  .talk__copy { width: 32px; height: 32px; padding: 0; justify-content: center; border-radius: 50%; right: 8px; }
+  .talk__copy [data-copy-label] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .talk__ways li:first-child .talk__way { padding-right: 46px; }
+}
+/* phones: still a centred floating card, stacked and compact so it fits without scrolling */
+@media (max-width: 640px) {
+  .talk { padding: 14px; }
+  .talk__panel { grid-template-columns: 1fr; gap: 14px; padding: 20px 16px 16px; border-radius: 24px; max-height: calc(100dvh - 28px); }
+  .talk__close { right: 12px; top: 12px; width: 36px; height: 36px; }
+  .talk__intro { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: center; }
+  .buddy { grid-row: span 2; width: 92px; margin: 0; }
+  .talk__eyebrow { align-self: end; }
+  .talk__title { margin-top: 6px; padding-right: 34px; font-size: 1.3rem; align-self: start; }
+  .talk__lead { display: none; }
+  .talk__ways { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+  .talk__way { flex-direction: column; justify-content: center; gap: 6px; padding: 10px 6px; text-align: center; }
+  .talk__ways li:first-child .talk__way { padding-right: 6px; }
+  .talk__icon { width: 34px; height: 34px; }
+  .talk__text span, .talk__copy { display: none; }
+  .talk__text b { font-size: 11px; letter-spacing: .06em; color: var(--ink); }
+  .talk__form { gap: 10px; padding: 14px; border-radius: 18px; margin-top: 0; }
+  .talk__field input, .talk__field textarea { font-size: 15px; padding: .6em .85em; }
+  .talk__field textarea { height: 84px; }
+}
+@media (max-width: 640px) and (max-height: 640px) {
+  .buddy { width: 70px; }
+  .talk__field textarea { height: 64px; }
+  .talk__note { display: none; }
+}
+.reduced-motion .talk__panel, .reduced-motion .talk__backdrop { transition: none; }
+.reduced-motion .buddy *, html.reduced-motion .buddy { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .buddy * { animation: none !important; } }

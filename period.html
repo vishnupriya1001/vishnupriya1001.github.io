@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Period Wellness App — UX case study · Vishnupriya R</title>
+  <meta name="description" content="Period Wellness App: a self-initiated UX case study by Vishnupriya R — a wellness companion that adapts care to every phase of the cycle." />
+  <link rel="canonical" href="https://vishnupriya1001.github.io/period.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Vishnupriya R" />
+  <meta property="og:url" content="https://vishnupriya1001.github.io/period.html" />
+  <meta property="og:title" content="Period Wellness App — UX case study · Vishnupriya R" />
+  <meta property="og:description" content="Period Wellness App: a self-initiated UX case study by Vishnupriya R — a wellness companion that adapts care to every phase of the cycle." />
+  <meta property="og:image" content="https://vishnupriya1001.github.io/assets/share/period.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Montserrat:wght@500;600;700;800&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/base.css?v=20261126s" />
+  <link rel="stylesheet" href="css/talk.css?v=20261125u" />
+  <link rel="stylesheet" href="css/case.css?v=20261126r" />
+  <link rel="stylesheet" href="css/gallery.css?v=20261125u" />
+  <link rel="icon" href="assets/img/logo.webp" />
+  <script>
+    var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches || /[?&]reduced-motion/.test(location.search);
+    if (reduced) document.documentElement.classList.add("reduced-motion");
+    else {
+      document.documentElement.classList.add("js-motion");
+      try { if (sessionStorage.getItem("pt") === "1") document.documentElement.classList.add("is-arriving"); } catch (e) {}
+      setTimeout(function () { if (!window.__motionStarted) document.documentElement.classList.remove("js-motion", "is-arriving"); }, 4000);
+    }
+  </script>
+</head>
+<body class="page-case page-period">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav nav--split" data-nav>
+    <a class="nav__logo brand" href="index.html" aria-label="Vishnupriya — home">
+      <svg class="brand__mark" viewBox="42.7 0 172.2 182" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <path class="logo__frame" d="M51.0999 8.3999H179.9V137.2H51.0999V8.3999Z" stroke-width="2.8" stroke="#111111"/>
+        <path class="logo__h" d="M59.5 0H42.7V16.8H59.5V0Z" fill="#FF5A1F"/><path class="logo__h" d="M188.3 0H171.5V16.8H188.3V0Z" fill="#FF5A1F"/><path class="logo__h" d="M59.5 128.8H42.7V145.6H59.5V128.8Z" fill="#FF5A1F"/><path class="logo__h" d="M188.3 128.8H171.5V145.6H188.3V128.8Z" fill="#FF5A1F"/>
+        <path class="logo__v" d="M81.8999 42L115.5 106.4L149.1 42" stroke-width="16.8" stroke-miterlimit="12" stroke="#111111"/>
+        <path class="logo__cursor" d="M182.7 137.2V176.4L192.5 166.6L199.5 182L207.9 178.5L200.9 163.1H214.9L182.7 137.2Z" fill="#111111"/>
+      </svg>
+      <span class="brand__text" aria-hidden="true"><span class="brand__inner">
+        <span class="brand__name">Vishnupriya R</span>
+        <span class="brand__role">UI/UX Designer</span>
+      </span></span>
+    </a>
+    <nav class="nav__links" id="nav-links" aria-label="Primary" data-nav-links>
+      <span class="nav__frame" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <a href="index.html#work" aria-current="page">Work</a>
+      <a href="about.html">About</a>
+      <a href="index.html#skills">Skills</a>
+      <a class="nav__sheet-cta" href="#contact" data-talk>Let’s talk<svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 15l6-6M10 9h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </nav>
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="nav-links" data-nav-menu>
+      <span class="nav__menu-bars" aria-hidden="true"><span></span><span></span></span>
+      <span class="sr-only">Menu</span>
+    </button>
+    <a class="btn btn--amber nav__cta" href="#contact" data-talk>
+      Let’s talk
+      <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 15l6-6M10 9h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </header>
+
+  <main id="main" class="cs cs--period">
+    <!-- ================= HERO ================= -->
+    <section class="cs-hero" aria-labelledby="cs-title">
+      <div class="cs-hero__text">
+        <p class="cs-pill" data-reveal>Self-initiated project · UI/UX · Figma</p>
+        <h1 class="cs-hero__title" id="cs-title" data-reveal>Period Wellness App <span>More than a tracker.<br />A space to feel cared for.</span></h1>
+        <p class="cs-hero__lead" data-reveal>A supportive wellness experience designed to help women understand their cycle, care for their body, and feel calmer during their periods.</p>
+        <ul class="cs-chips" data-reveal>
+          <li><span>Role ·</span> UI/UX Designer</li><li>Self-initiated</li><li>Mobile App</li><li>Figma</li>
+        </ul>
+        <div class="cs-hero__actions" data-reveal>
+          <a class="btn btn--amber" href="#phases" data-gallery-open="period">View all screens</a>
+          <a class="cs-link" href="#vision">Read the story</a>
+        </div>
+      </div>
+      <div class="cs-hero__phones" data-reveal aria-hidden="true">
+        <span class="iphone cs-hero__phone cs-hero__phone--l"><span class="iphone__body"><img src="assets/period/screens/cycle-home.webp?v=1" width="440" height="956" alt="" /><i class="iphone__island" aria-hidden="true"></i></span></span>
+        <span class="iphone cs-hero__phone cs-hero__phone--c"><span class="iphone__body"><img src="assets/period/screens/home.webp?v=1" width="440" height="956" alt="" /><i class="iphone__island" aria-hidden="true"></i></span></span>
+        <span class="iphone cs-hero__phone cs-hero__phone--r"><span class="iphone__body"><img src="assets/period/screens/meditation-1.webp?v=1" width="440" height="956" alt="" /><i class="iphone__island" aria-hidden="true"></i></span></span>
+      </div>
+    </section>
+
+    <nav class="cs-toc" aria-label="Case study chapters">
+      <a href="#vision">Vision</a><a href="#process">Process</a><a href="#phases">Final UI</a><a href="#reflection">Reflection</a>
+    </nav>
+
+    <!-- ================= AT A GLANCE: the case study in three lines ================= -->
+    <section class="cs-tldr" aria-label="Case study at a glance" data-reveal>
+      <p class="cs-tldr__label">At a glance</p>
+      <dl class="cs-tldr__grid">
+        <div class="cs-tldr__item"><dt>Problem</dt><dd>Most period apps only track dates. The women I spoke with also wanted help with mood, comfort and everyday self-care.</dd></div>
+        <div class="cs-tldr__item"><dt>What I did</dt><dd>I spoke with female friends, collected their answers, defined six areas the app needed to care for, and designed 31 screens in Figma.</dd></div>
+        <div class="cs-tldr__item"><dt>Outcome</dt><dd>A phase-aware wellness app: food, exercise, yoga and meditation change with each phase of the cycle, alongside a mood tracker, journal and community.</dd></div>
+      </dl>
+    </section>
+
+    <!-- ================= VISION ================= -->
+    <div id="vision">
+      <section class="cs-sec cs-split">
+        <div>
+          <h2 class="cs-eyebrow" data-reveal><span>01</span><span class="cs-eyebrow__rule" aria-hidden="true"></span><span>Why I designed it</span></h2>
+          <h3 class="cs-title" data-reveal>Not another period tracker.</h3>
+          <p class="cs-body" data-reveal>This was a self-initiated project, made to learn, improve and grow as a UI/UX designer. I wanted to design a wellness-focused app for women rather than just another period-tracking application.</p>
+          <p class="cs-body" data-reveal>The vision was a comfortable space where women can understand their menstrual cycle while also taking care of their overall physical and emotional well-being.</p>
+        </div>
+        <div class="cs-split__phone" data-reveal><span class="iphone"><span class="iphone__body"><img src="assets/period/screens/follicular.webp?v=1" width="440" height="956" alt="Follicular phase screen with the cycle wheel" loading="lazy" /><i class="iphone__island" aria-hidden="true"></i></span></span></div>
+      </section>
+
+      <blockquote class="cs-quote" data-reveal>
+        <p>“This project is not just about tracking periods. It is about creating a <em>supportive wellness experience</em> that encourages women to understand their bodies, care for their emotions, and prioritise their overall well-being.”</p>
+      </blockquote>
+
+      <section class="cs-sec">
+        <h2 class="cs-eyebrow" data-reveal><span>02</span><span class="cs-eyebrow__rule" aria-hidden="true"></span><span>Listening first</span></h2>
+        <h3 class="cs-title cs-title--wide" data-reveal>I started with the people I was designing for.</h3>
+        <p class="cs-body cs-body--wide" data-reveal>Before designing, I spoke with some of my female friends to understand their experiences and needs, and collected their responses in Google Sheets. Alongside those conversations, I defined the six areas the app needed to care for:</p>
+        <ol class="cs-areas">
+          <li data-reveal><span>01</span><h4>Cycle tracking</h4><p>Knowing where you are in your cycle.</p></li>
+          <li data-reveal><span>02</span><h4>Cycle insight</h4><p>Understanding what each phase means for your body.</p></li>
+          <li data-reveal><span>03</span><h4>Emotional wellness</h4><p>Space to notice and care for your mood.</p></li>
+          <li data-reveal><span>04</span><h4>Meditation & relaxation</h4><p>Calm, guided moments for hard days.</p></li>
+          <li data-reveal><span>05</span><h4>Yoga & self-care</h4><p>Gentle movement that fits the phase.</p></li>
+          <li data-reveal><span>06</span><h4>Wellness information</h4><p>Simple, trustworthy tips for everyday care.</p></li>
+        </ol>
+      </section>
+
+      <section class="cs-sec">
+        <h2 class="cs-eyebrow" data-reveal><span>03</span><span class="cs-eyebrow__rule" aria-hidden="true"></span><span>Design principles</span></h2>
+        <h3 class="cs-title" data-reveal>Care, <em>not just data.</em></h3>
+        <p class="cs-body cs-body--wide" data-reveal>Four principles kept every screen pointing back to the vision.</p>
+        <ol class="cs-goals">
+          <li data-reveal><span>01</span><h4>Comfort first</h4><p>Soft lavender, rounded shapes and friendly illustrations instead of a clinical look.</p></li>
+          <li data-reveal><span>02</span><h4>Phase-aware</h4><p>Food, exercise, yoga and meditation change with the phase of your cycle.</p></li>
+          <li data-reveal><span>03</span><h4>Gentle words</h4><p>“Time to Rest”, “Time to Shine”, “Be gentle with yourself” — language that reassures.</p></li>
+          <li data-reveal><span>04</span><h4>Whole well-being</h4><p>Mind and body sit next to tracking, never behind it.</p></li>
+        </ol>
+      </section>
+    </div>
+
+    <!-- ================= PROCESS ================= -->
+    <div id="process">
+      <section class="cs-sec">
+        <h2 class="cs-eyebrow" data-reveal><span>04</span><span class="cs-eyebrow__rule" aria-hidden="true"></span><span>Information architecture</span></h2>
+        <h3 class="cs-title cs-title--wide" data-reveal>One home, three ways to care.</h3>
+        <p class="cs-body cs-body--wide" data-reveal>The home screen groups everything into three areas, with community, notifications and your profile always one tap away in the bottom bar.</p>
+        <p class="cs-doc" data-reveal><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5m0 3v.01M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Note: the information architecture, user flows and wireframes in this case study were documented after the design, from the final screens.</p>
+        <div class="cs-ia" data-reveal>
+          <div class="cs-ia__top">
+            <span class="cs-ia__node cs-ia__node--soft">Login / Sign up</span><i class="cs-ia__arrow"></i>
+            <span class="cs-ia__node cs-ia__node--soft">Last period date</span><i class="cs-ia__arrow"></i>
+            <span class="cs-ia__node cs-ia__node--root">Home · mood check-in</span>
+          </div>
+          <div class="cs-ia__cols">
+            <div class="cs-ia__col"><span class="cs-ia__node cs-ia__node--group">Period Essentials</span><ul><li>Cycle overview & calendar</li><li>Cycle insight</li><li>Four phase guides</li><li>Period care basket</li></ul></div>
+            <div class="cs-ia__col"><span class="cs-ia__node cs-ia__node--group">Mind & Body Care</span><ul><li>Music lounge</li><li>Daily journal</li><li>Mood tracker</li><li>Reading corner</li></ul></div>
+            <div class="cs-ia__col"><span class="cs-ia__node cs-ia__node--group">Body & Wellness</span><ul><li>Meditation</li><li>Yoga for your cycle</li><li>Wellness guide</li></ul></div>
+          </div>
+          <div class="cs-ia__nav"><span>Bottom bar</span><b>Home</b><b>Profile</b><b>Notifications</b><b>Community</b></div>
+        </div>
+      </section>
+
+      <section class="cs-sec">
+        <h2 class="cs-eyebrow" data-reveal><span>05</span><span class="cs-eyebrow__rule" aria-hidden="true"></span><span>User flows</span></h2>
+        <h3 class="cs-title" data-reveal>Two journeys, one rhythm.</h3>
+        <p class="cs-body cs-body--wide" data-reveal>A first-time user is guided from sign-up to understanding their phase. After that, a daily loop starts with how you feel.</p>
+        <div class="cs-journeys">
+          <div class="cs-journey" data-reveal>
+            <p class="cs-mini">First visit</p>
+            <ol><li>Sign up</li><li>Add last period date</li><li>Home</li><li>Cycle overview</li><li>Your phase guide</li><li>Food & exercise for today</li></ol>
+          </div>
+          <div class="cs-journey" data-reveal>
+            <p class="cs-mini">Everyday care</p>
+            <ol><li>Check in your mood</li><li>Pick what you need</li><li>Meditate, move or listen</li><li>Journal symptoms</li><li>Earn wellness badges</li></ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="cs-band">
+        <div class="cs-band__inner">
+          <h2 class="cs-eyebrow cs-eyebrow--light" data-reveal><span>06</span><span class="cs-eyebrow__rule" aria-hidden="true"></span><span>Wireframes</span></h2>
+          <h3 class="cs-title" data-reveal>The structure under the softness.</h3>
+          <p class="cs-body cs-body--wide" data-reveal>Stripped of colour and illustration, three key screens show how much content each one carries, and how it’s kept calm: one idea per row, clear section labels and generous spacing.</p>
+          <div class="cs-wires">
+            <figure data-reveal><span class="wf"><span class="wf__screen"><b class="w-line w-60"></b><b class="w-line w-40 w-thin"></b>
+          <span class="w-row w-5"><i class='w-dot'></i><i class='w-dot'></i><i class='w-dot'></i><i class='w-dot'></i><i class='w-dot'></i></span>
+          <b class="w-line w-45 w-thin"></b><span class="w-row"><i class='w-card'></i><i class='w-card'></i><i class='w-card'></i></span>
+          <b class="w-line w-45 w-thin"></b><span class="w-row"><i class='w-card'></i><i class='w-card'></i><i class='w-card'></i></span>
+          <b class="w-line w-45 w-thin"></b><span class="w-row"><i class='w-card'></i><i class='w-card'></i><i class='w-card'></i></span><span class="w-nav"><i></i><i></i><i></i><i></i></span></span></span><figcaption>Home</figcaption></figure>
+            <figure data-reveal><span class="wf"><span class="wf__screen"><span class="w-tabs"><i></i><i></i><i></i><i></i></span><i class="w-wheel"></i>
+          <b class="w-line w-55"></b><b class="w-line w-90 w-thin"></b><b class="w-line w-90 w-thin"></b><b class="w-line w-70 w-thin"></b>
+          <b class="w-line w-40 w-thin"></b><span class="w-row"><i class='w-sq'></i><i class='w-sq'></i><i class='w-sq'></i><i class='w-sq'></i></span>
+          <b class="w-line w-35 w-thin"></b><span class="w-row"><i class='w-sq'></i><i class='w-sq'></i><i class='w-sq'></i><i class='w-sq'></i></span><span class="w-nav"><i></i><i></i><i></i><i></i></span></span></span><figcaption>Phase guide</figcaption></figure>
+            <figure data-reveal><span class="wf"><span class="wf__screen"><b class="w-line w-60 w-center"></b><b class="w-line w-50 w-thin w-center"></b>
+          <span class="w-row w-pills"><i></i><i></i><i></i></span><span class="w-row w-pills w-small"><i></i><i></i><i></i><i></i><i></i></span>
+          <i class="w-big"></i><i class="w-big w-short"></i></span></span><figcaption>Yoga for your cycle</figcaption></figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="cs-sec">
+        <h2 class="cs-eyebrow" data-reveal><span>07</span><span class="cs-eyebrow__rule" aria-hidden="true"></span><span>Visual direction</span></h2>
+        <h3 class="cs-title cs-title--wide" data-reveal>Soft lavender, warm illustration, room to breathe.</h3>
+        <p class="cs-body cs-body--wide" data-reveal>Purple carries calm and care. Illustrated characters, a quiet leaf pattern and rounded cards keep a sensitive subject friendly and personal.</p>
+        <div class="cs-style">
+          <div class="cs-type cs-motifs" data-reveal>
+            <p class="cs-mini">Visual language</p>
+            <ul>
+              <li><b>Illustrated characters</b>3D and flat illustrations for every feature, so screens feel personal.</li>
+              <li><b>Leaf pattern</b>A light foliage motif behind the content ties every screen together.</li>
+              <li><b>Rounded cards & pills</b>Soft shapes for categories, filters and actions.</li>
+              <li><b>Phase colours</b>Each phase has its own colour on the cycle wheel and calendar.</li>
+            </ul>
+          </div>
+          <div class="cs-palette" data-reveal>
+            <p class="cs-mini">Color palette · sampled from the screens</p>
+            <ul>
+              <li><i style="background:#F8F4FF"></i><b>#F8F4FF</b>Background</li>
+              <li><i style="background:#E3DAF6"></i><b>#E3DAF6</b>Cards & tags</li>
+              <li><i style="background:#BA8DF9"></i><b>#BA8DF9</b>Highlights</li>
+              <li><i style="background:#9E74EB"></i><b>#9E74EB</b>Primary</li>
+              <li><i style="background:#8665A0"></i><b>#8665A0</b>Deep accent</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= FINAL UI ================= -->
+    <div id="final-ui">
+      <section class="cs-sec" id="phases">
+        <h2 class="cs-eyebrow" data-reveal><span>08</span><span class="cs-eyebrow__rule" aria-hidden="true"></span><span>Designing for four phases</span></h2>
+        <h3 class="cs-title cs-title--wide" data-reveal>Every phase gets its own kind of care.</h3>
+        <p class="cs-body cs-body--wide" data-reveal>The heart of the app: a cycle wheel and a guide for each phase, explaining what is happening in the body, with food and exercise to match. Tap a phase to explore it.</p>
+        <div class="cs-phases" data-phases data-reveal>
+          <div class="cs-phases__tabs" role="tablist" aria-label="Cycle phases"><button type="button" role="tab" id="tab-menstrual" aria-controls="panel-menstrual" aria-selected="true" data-phase-tab="menstrual"><i></i>Menstrual</button><button type="button" role="tab" id="tab-follicular" aria-controls="panel-follicular" aria-selected="false" data-phase-tab="follicular"><i></i>Follicular</button><button type="button" role="tab" id="tab-ovulation" aria-controls="panel-ovulation" aria-selected="false" data-phase-tab="ovulation"><i></i>Ovulation</button><button type="button" role="tab" id="tab-luteal" aria-controls="panel-luteal" aria-selected="false" data-phase-tab="luteal"><i></i>Luteal</button></div>
+            <div class="cs-phase" role="tabpanel" id="panel-menstrual" aria-labelledby="tab-menstrual" data-phase-panel="menstrual">
+              <span class="iphone"><span class="iphone__body"><img src="assets/period/screens/menstrual.webp?v=1" width="440" height="956" alt="Menstrual phase screen" loading="lazy" /><i class="iphone__island" aria-hidden="true"></i></span></span>
+              <div class="cs-phase__text">
+                <p class="cs-phase__name">Menstrual phase</p>
+                <h4>Time to Rest</h4>
+                <p>This is when your period happens. The uterus sheds its lining, and bleeding occurs. Hormones are at their lowest, making it a time to rest and recharge.</p>
+                <div class="cs-phase__lists">
+                  <div><p class="cs-mini">Food for your mood</p><ul><li>Chocolate</li><li>Lentil soup</li><li>Spinach</li></ul></div>
+                  <div><p class="cs-mini">Exercises</p><ul><li>Stretching</li><li>Yoga</li><li>Walking</li></ul></div>
+                </div>
+              </div>
+            </div>
+            <div class="cs-phase" role="tabpanel" id="panel-follicular" aria-labelledby="tab-follicular" data-phase-panel="follicular" hidden>
+              <span class="iphone"><span class="iphone__body"><img src="assets/period/screens/follicular.webp?v=1" width="440" height="956" alt="Follicular phase screen" loading="lazy" /><i class="iphone__island" aria-hidden="true"></i></span></span>
+              <div class="cs-phase__text">
+                <p class="cs-phase__name">Follicular phase</p>
+                <h4>Time to Grow</h4>
+                <p>This phase starts after your period. The uterus lining begins to rebuild, and follicles in the ovaries mature. Estrogen levels rise, bringing increased energy, focus, and creativity.</p>
+                <div class="cs-phase__lists">
+                  <div><p class="cs-mini">Food for your mood</p><ul><li>Eggs</li><li>Fresh fruits</li><li>Quinoa</li></ul></div>
+                  <div><p class="cs-mini">Exercises</p><ul><li>Stretching</li><li>Workouts</li><li>Cycling</li></ul></div>
+                </div>
+              </div>
+            </div>
+            <div class="cs-phase" role="tabpanel" id="panel-ovulation" aria-labelledby="tab-ovulation" data-phase-panel="ovulation" hidden>
+              <span class="iphone"><span class="iphone__body"><img src="assets/period/screens/ovulation.webp?v=1" width="440" height="956" alt="Ovulation phase screen" loading="lazy" /><i class="iphone__island" aria-hidden="true"></i></span></span>
+              <div class="cs-phase__text">
+                <p class="cs-phase__name">Ovulation phase</p>
+                <h4>Time to Shine</h4>
+                <p>Ovulation is when an egg is released from the ovary. Estrogen peaks, and so does confidence and communication. This is the most fertile phase, making it ideal for connection and collaboration.</p>
+                <div class="cs-phase__lists">
+                  <div><p class="cs-mini">Food for your mood</p><ul><li>Proteins</li><li>Avocado</li><li>Raw veggies</li></ul></div>
+                  <div><p class="cs-mini">Exercises</p><ul><li>Group workout</li><li>HIIT workouts</li><li>High strength</li></ul></div>
+                </div>
+              </div>
+            </div>
+            <div class="cs-phase" role="tabpanel" id="panel-luteal" aria-labelledby="tab-luteal" data-phase-panel="luteal" hidden>
+              <span class="iphone"><span class="iphone__body"><img src="assets/period/screens/luteal.webp?v=1" width="440" height="956" alt="Luteal phase screen" loading="lazy" /><i class="iphone__island" aria-hidden="true"></i></span></span>
+              <div class="cs-phase__text">
+                <p class="cs-phase__name">Luteal phase</p>
+                <h4>Time to Reflect</h4>
+                <p>After ovulation, progesterone rises to prepare the body for a possible pregnancy. Energy may dip, and mood can fluctuate. It’s a good time to slow down, reflect, and focus on self-care.</p>
+                <div class="cs-phase__lists">
+                  <div><p class="cs-mini">Food for your mood</p><ul><li>Bananas</li><li>Pumpkin seeds</li><li>Leafy greens</li></ul></div>
+                  <div><p class="cs-mini">Exercises</p><ul><li>Stretching</li><li>Yoga</li><li>Walking</li></ul></div>
+                </div>
+              </div>
+            </div>
+        </div>
+      </section>
+
+      <section class="cs-sec">
+        <h2 class="cs-eyebrow" data-reveal><span>09</span><span class="cs-eyebrow__rule" aria-hidden="true"></span><span>Caring for the mind</span></h2>
+        <h3 class="cs-title" data-reveal>Space to feel, not just to log.</h3>
+        <p class="cs-body cs-body--wide" data-reveal>Emotional wellness is a full part of the app: a mood check-in on the home screen, a journal, music for different moods, a reading corner and guided meditation.</p>
+        <ul class="cs-phones"><li data-reveal><span class="iphone"><span class="iphone__body"><img src="assets/period/screens/mood.webp?v=1" width="440" height="956" alt="Mood tracker screen" loading="lazy" /><i class="iphone__island" aria-hidden="true"></i></span></span><p class="cs-phones__name">Mood tracker</p><p class="cs-phones__desc">Log how you feel and see your history.</p></li><li data-reveal><span class="iphone"><span class="iphone__body"><img src="assets/period/screens/journal.webp?v=1" width="440" height="956" alt="Daily journal screen" loading="lazy" /><i class="iphone__island" aria-hidden="true"></i></span></span><p class="cs-phones__name">Daily journal</p><p class="cs-phones__desc">Write freely and tick today’s symptoms.</p></li><li data-reveal><span class="iphone"><span class="iphone__body"><img src="assets/period/screens/music-1.webp?v=1" width="440" height="956" alt="Music lounge screen" loading="lazy" /><i class="iphone__island" aria-hidden="true"></i></span></span><p class="cs-phones__name">Music lounge</p><p class="cs-phones__desc">Music picked by mood, like Period Cramp Soothers.</p></li><li data-reveal><span class="iphone"><span class="iphone__body"><img src="assets/period/screens/meditation-1.webp?v=1" width="440" height="956" alt="Meditation screen" loading="lazy" /><i class="iphone__island" aria-hidden="true"></i></span></span><p class="cs-phones__name">Meditation</p><p class="cs-phones__desc">A session matched to your current phase.</p></li></ul>
+      </section>
+
+      <section class="cs-sec">
+        <h2 class="cs-eyebrow" data-reveal><span>10</span><span class="cs-eyebrow__rule" aria-hidden="true"></span><span>Caring for the body</span></h2>
+        <h3 class="cs-title" data-reveal>Gentle movement, simple guidance.</h3>
+        <p class="cs-body cs-body--wide" data-reveal>Yoga can be filtered by duration and cycle phase, the wellness guide gives short practical tips, and the care basket brings period products together.</p>
+        <ul class="cs-phones"><li data-reveal><span class="iphone"><span class="iphone__body"><img src="assets/period/screens/yoga-2.webp?v=1" width="440" height="956" alt="Yoga for your cycle screen" loading="lazy" /><i class="iphone__island" aria-hidden="true"></i></span></span><p class="cs-phones__name">Yoga for your cycle</p><p class="cs-phones__desc">Filter poses by time and by phase.</p></li><li data-reveal><span class="iphone"><span class="iphone__body"><img src="assets/period/screens/guide-physical.webp?v=1" width="440" height="956" alt="Wellness guide screen" loading="lazy" /><i class="iphone__island" aria-hidden="true"></i></span></span><p class="cs-phones__name">Wellness guide</p><p class="cs-phones__desc">Physical, emotional and food & drink tips.</p></li><li data-reveal><span class="iphone"><span class="iphone__body"><img src="assets/period/screens/basket.webp?v=1" width="440" height="956" alt="Period care basket screen" loading="lazy" /><i class="iphone__island" aria-hidden="true"></i></span></span><p class="cs-phones__name">Period care basket</p><p class="cs-phones__desc">Products for care, comfort and hygiene.</p></li></ul>
+      </section>
+
+      <section class="cs-sec">
+        <h2 class="cs-eyebrow" data-reveal><span>11</span><span class="cs-eyebrow__rule" aria-hidden="true"></span><span>Staying connected</span></h2>
+        <h3 class="cs-title" data-reveal>Nobody should feel alone with it.</h3>
+        <p class="cs-body cs-body--wide" data-reveal>Community groups, kind reminders and wellness badges encourage people to keep caring for themselves.</p>
+        <ul class="cs-phones"><li data-reveal><span class="iphone"><span class="iphone__body"><img src="assets/period/screens/community.webp?v=1" width="440" height="956" alt="Community screen" loading="lazy" /><i class="iphone__island" aria-hidden="true"></i></span></span><p class="cs-phones__name">Community</p><p class="cs-phones__desc">Groups like Mindful Periods and PCOS Warriors.</p></li><li data-reveal><span class="iphone"><span class="iphone__body"><img src="assets/period/screens/notifications.webp?v=1" width="440" height="956" alt="Notifications screen" loading="lazy" /><i class="iphone__island" aria-hidden="true"></i></span></span><p class="cs-phones__name">Notifications</p><p class="cs-phones__desc">Badges, water and period reminders.</p></li><li data-reveal><span class="iphone"><span class="iphone__body"><img src="assets/period/screens/profile.webp?v=1" width="440" height="956" alt="Profile screen" loading="lazy" /><i class="iphone__island" aria-hidden="true"></i></span></span><p class="cs-phones__name">Profile</p><p class="cs-phones__desc">Cycle day, cycle length and badges.</p></li></ul>
+        <ul class="cs-stats">
+          <li data-reveal><b>31</b><span>app screens designed in Figma</span></li>
+          <li data-reveal><b>4</b><span>cycle phases, each with food and exercise guidance</span></li>
+          <li data-reveal><b>6</b><span>wellness areas in one app</span></li>
+          <li data-reveal><b>3</b><span>care groups on the home screen</span></li>
+        </ul>
+        <p class="cs-center" data-reveal><a class="btn btn--amber" href="#phases" data-gallery-open="period">Explore all screens</a></p>
+      </section>
+    </div>
+
+    <!-- ================= REFLECTION ================= -->
+    <section class="cs-sec" id="reflection">
+      <h2 class="cs-eyebrow" data-reveal><span>12</span><span class="cs-eyebrow__rule" aria-hidden="true"></span><span>Reflection</span></h2>
+      <h3 class="cs-title cs-title--wide" data-reveal>Designing for how people feel changed how I design.</h3>
+      <div class="cs-reflect">
+        <div class="cs-reflect__card" data-reveal>
+          <p class="cs-mini">What I learned</p>
+          <ul>
+            <li><b>Tone is part of the UX.</b> Colour, illustration and words like “Time to Rest” do as much work as layout on a sensitive topic.</li>
+            <li><b>Lots of content needs strong structure.</b> Grouping six wellness areas into three home sections kept the app from feeling crowded.</li>
+            <li><b>Consistency across 30+ screens takes care.</b> Shared cards, pills and the leaf pattern made a large app feel like one product.</li>
+          </ul>
+        </div>
+        <div class="cs-reflect__card" data-reveal>
+          <p class="cs-mini">Challenges</p>
+          <ul>
+            <li><b>Warm, not clinical.</b> Explaining hormones and phases clearly without sounding like a textbook.</li>
+            <li><b>Many features, one calm app.</b> Tracking, mind, body and community all compete for space.</li>
+            <li><b>Personal by phase.</b> Making food, exercise and yoga suggestions change with the cycle.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="cs-next" data-reveal>
+        <p class="cs-mini">What I’d do next</p>
+        <ol>
+          <li><b>Test it with the same friends</b> I spoke to, to see whether the phase guides and daily check-in feel useful.</li>
+          <li><b>Add privacy and data controls</b> — cycle and mood data are personal, and people should feel safe sharing it.</li>
+          <li><b>Polish consistency and accessibility:</b> one user name across screens, complete onboarding steps 2 and 3, and stronger contrast for white text on light purple.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="cs-end">
+      <p class="cs-mini" data-reveal>End of the case study</p>
+      <p class="cs-end__line" data-reveal>Understand your body. Care for your emotions. Put your well-being first.</p>
+      <div class="cs-end__phone" data-reveal><span class="iphone"><span class="iphone__body"><img src="assets/period/screens/guide-emotional.webp?v=1" width="440" height="956" alt="Wellness guide, emotional tips" loading="lazy" /><i class="iphone__island" aria-hidden="true"></i></span></span></div>
+
+    
+      <div class="signoff" data-signoff>
+        <div class="signoff__stage" data-so-stage>
+          <div class="signoff__frame" data-so-frame>
+            <span class="signoff__outline" aria-hidden="true"></span>
+            <span class="signoff__handle signoff__handle--tl" aria-hidden="true"></span><span class="signoff__handle signoff__handle--tr" aria-hidden="true"></span>
+            <span class="signoff__handle signoff__handle--bl" aria-hidden="true"></span><span class="signoff__handle signoff__handle--br" aria-hidden="true"></span>
+            <p class="signoff__line">Designed to care, not just to track.</p>
+          </div>
+          <p class="signoff__sig">Every screen starts with one question — <em>how will this feel for them?</em><span>— Vishnupriya</span></p>
+          <svg class="signoff__wire" data-so-wire aria-hidden="true"><defs><mask id="so-wire-mask" maskUnits="userSpaceOnUse"><path data-so-wire-mask fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/></mask></defs><path data-so-wire-path mask="url(#so-wire-mask)" fill="none"/><path data-so-wire-head fill="none"/></svg>
+          <p class="signoff__eyebrow">Up next</p>
+          <div class="signoff__actions">
+            <a class="btn btn--amber signoff__next" href="ecommerce.html" data-so-next>Open the next story <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="signoff__talk" href="#contact" data-talk>Let’s design something together</a>
+          </div>
+          <button class="cbuddy" type="button" data-so-buddy aria-label="Say hi to the cursor buddy">
+            <svg class="cbuddy__svg" viewBox="0 0 56 76" aria-hidden="true">
+              <path class="cbuddy__shadow" d="M10 72 h30" stroke="#000" stroke-width="5" stroke-linecap="round" opacity=".08"/>
+              <path class="cbuddy__body" d="M6 4 L6 60 L19 48 L29 70 L40 65 L30 44 L48 44 Z" fill="#ff5a1f" stroke="#231a14" stroke-width="3" stroke-linejoin="round"/>
+              <ellipse cx="12" cy="40" rx="3.6" ry="2.2" fill="#ffb199" opacity=".9"/><ellipse cx="29" cy="40" rx="3.6" ry="2.2" fill="#ffb199" opacity=".9"/>
+              <g class="cbuddy__eyes"><circle cx="14" cy="32" r="4.4" fill="#fff"/><circle cx="26" cy="32" r="4.4" fill="#fff"/>
+                <g class="cbuddy__pupils" data-so-pupils><circle cx="14.6" cy="32.4" r="2.2" fill="#231a14"/><circle cx="26.6" cy="32.4" r="2.2" fill="#231a14"/></g></g>
+              <path d="M17 39 q3 3 6 0" fill="none" stroke="#231a14" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span class="cbuddy__tag" data-so-tag>Vishnupriya</span>
+            <span class="cbuddy__confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-more" aria-labelledby="more-title">
+      <h2 class="cs-more__title" id="more-title" data-reveal>Two more stories to explore</h2>
+      <div class="cs-more__grid">
+        <a class="cs-card" href="laundry.html" data-reveal>
+          <img src="assets/work/laundry.webp" width="1000" height="667" alt="Laundry app shown on a phone held in hand" loading="lazy" />
+          <span class="cs-card__meta">UX case study</span>
+          <span class="cs-card__title">Laundry Service App</span>
+        </a>
+        <a class="cs-card" href="ecommerce.html" data-reveal>
+          <img src="assets/work/ecommerce.webp" width="1000" height="667" alt="E-commerce website on a tablet" loading="lazy" />
+          <span class="cs-card__meta">UX case study</span>
+          <span class="cs-card__title">E-commerce Website</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer" id="contact">
+    <span class="footer__glow" aria-hidden="true"></span>
+    <div class="footer__top">
+      <div class="footer__intro">
+        <p class="footer__eyebrow">Get in touch</p>
+        <h2 class="footer__title">Let’s work <em>together</em></h2>
+        <p class="footer__sub">Have a project in mind, a job opportunity, or just want to say hi? I’d love to hear from you!</p>
+      </div>
+      <div class="footer__actions">
+        <button class="footer__mail" type="button" data-copy="imvishnupriyar@gmail.com" data-cursor="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 6.5 12 13l8.5-6.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span data-copy-label>imvishnupriyar@gmail.com</span></button>
+        <a class="btn footer__resume" href="resume.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 3.5v4h4M9.5 12h6M9.5 15.5h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>View resume</a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <nav class="footer__links" aria-label="Footer"><a href="index.html#work">Work</a><a href="about.html">About</a><a href="index.html#skills">Skills</a><a href="resume.html">Resume</a></nav>
+      <ul class="footer__social"><li><a href="#" data-social="linkedin" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2 3.77-2 4.03 0 4.78 2.55 4.78 5.9V21h-4v-5.3c0-1.3-.03-2.9-1.85-2.9-1.85 0-2.13 1.4-2.13 2.8V21h-4z"/></svg></a></li><li><a href="#" data-social="instagram" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg></a></li><li><a href="#" data-social="behance" target="_blank" rel="noopener" aria-label="Behance"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2.5 6h5.2c2 0 3.4 1 3.4 2.7 0 1.1-.6 1.9-1.5 2.3 1.3.3 2 1.3 2 2.6 0 2-1.6 3.1-3.8 3.1H2.5zm2.4 4.3h2.5c.9 0 1.4-.4 1.4-1.1 0-.7-.5-1.1-1.4-1.1H4.9zm0 4.4h2.8c1 0 1.6-.5 1.6-1.3s-.6-1.3-1.6-1.3H4.9zM15 7h5v1.3h-5zm2.6 2.3c2.3 0 3.6 1.6 3.6 4v.6h-5.6c.1 1.2.8 1.9 2 1.9.8 0 1.4-.4 1.6-1h1.9c-.4 1.6-1.8 2.6-3.6 2.6-2.4 0-3.9-1.6-3.9-4.1 0-2.4 1.6-4 4-4zm-1.9 3.2h3.6c-.1-1-.7-1.6-1.7-1.6s-1.7.6-1.9 1.6z"/></svg></a></li></ul>
+      <p class="footer__copy">© 2026 Vishnupriya R. Designed in Figma &amp; hand-coded by me in HTML, CSS &amp; JavaScript</p>
+    </div>
+  </footer>
+
+  <div class="curtain" data-curtain aria-hidden="true"><img src="assets/img/logo.webp" alt="" width="88" height="88" /></div>
+  <div class="cursor" data-cursor-el aria-hidden="true"><span class="cursor__label"></span></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="js/site-config.js?v=20261126r"></script>
+  <script src="js/core.js?v=20261126r"></script>
+  <script src="js/talk.js?v=20261126r"></script>
+  <script src="js/gallery.js?v=20261126r"></script>
+  <script src="js/case.js?v=20261117f"></script>
+</body>
+</html>

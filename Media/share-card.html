@@ -1,0 +1,55 @@
+<!doctype html>
+<!-- Source for the link-preview images (assets/share/*.png). Not linked from the site.
+     Render: chrome --headless --screenshot --window-size=1200,630 "share-card.html?card=home" -->
+<html lang="en"><head><meta charset="utf-8" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Montserrat:wght@600;700;800&family=Poppins:wght@400;500;600&display=swap" />
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body { background: #f9f3e8; font-family: Poppins, sans-serif; color: #0a0a0a; position: relative; }
+  .dots { position: absolute; width: 230px; height: 150px; background: radial-gradient(#e2672b 2px, transparent 2.5px) 0 0/18px 18px; opacity: .35; }
+  .brand { position: absolute; left: 72px; top: 60px; display: flex; align-items: center; gap: 14px; }
+  .brand img { width: 54px; height: 54px; border-radius: 8px; }
+  .brand b { display: block; font: 700 22px/1.1 Montserrat; }
+  .brand small { display: block; font: 600 12px/1 Poppins; letter-spacing: .16em; color: #4a433b; margin-top: 5px; }
+  .copy { position: absolute; left: 72px; top: 190px; width: 620px; }
+  .hi { font: 400 34px/1 Kalam; color: #e2672b; }
+  h1 { font: 800 76px/1.02 Montserrat; letter-spacing: -.03em; margin-top: 10px; }
+  .role { display: inline-block; margin-top: 26px; padding: 14px 26px; border-radius: 999px; background: #f9a31c; font: 600 26px/1 Poppins; }
+  .line { margin-top: 28px; font: 400 22px/1.5 Poppins; color: #4a433b; max-width: 560px; }
+  .avatar { position: absolute; right: 20px; bottom: -40px; width: 560px; }
+  .blob { position: absolute; right: 70px; bottom: 0; width: 470px; height: 470px; border-radius: 50%; background: #f8d6a2; }
+  /* case study cards */
+  .case .copy { top: 175px; width: 520px; }
+  .eyebrow { font: 600 15px/1 Poppins; letter-spacing: .18em; color: #e2672b; text-transform: uppercase; }
+  .case h1 { font-size: 62px; margin-top: 18px; }
+  .case .line { font-size: 21px; margin-top: 20px; }
+  .shot { position: absolute; right: 64px; top: 64px; width: 520px; height: 502px; border-radius: 26px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(40,30,10,.55); }
+  .shot img { width: 100%; height: 100%; object-fit: cover; }
+  .by { position: absolute; left: 72px; bottom: 60px; font: 500 18px/1 Poppins; color: #4a433b; }
+  .by span { font: 400 26px/1 Kalam; color: #e2672b; }
+</style></head>
+<body>
+<script>
+  const k = (location.search.match(/card=(\w+)/) || [])[1] || "home";
+  const cases = {
+    laundry: { img: "../assets/work/laundry.webp", title: "Laundry Loop", line: "Less coordination. More clarity." },
+    period: { img: "../assets/work/period.webp", title: "Period Wellness App", line: "More than a tracker. A space to feel cared for." },
+    ecommerce: { img: "../assets/work/ecommerce.webp", title: "Redesigning weaveskart.com", line: "E-commerce redesign with before and after comparisons." },
+  };
+  const brand = `<div class="brand"><img src="../assets/img/logo.webp" alt=""><div><b>Vishnupriya R</b><small>UI/UX DESIGNER</small></div></div>`;
+  if (k === "home") {
+    document.body.innerHTML = `<div class="dots" style="left:640px;top:40px"></div>${brand}
+      <div class="blob"></div><img class="avatar" src="../assets/avatar/hero-still.webp" alt="">
+      <div class="copy"><p class="hi">Hi, I’m</p><h1>Vishnupriya R</h1><span class="role">UI/UX Designer</span>
+      <p class="line">Turning ideas into simple, thoughtful digital experiences.</p></div>`;
+  } else {
+    const c = cases[k];
+    document.body.className = "case";
+    document.body.innerHTML = `<div class="dots" style="left:470px;bottom:40px"></div>${brand}
+      <div class="shot"><img src="${c.img}" alt=""></div>
+      <div class="copy"><p class="eyebrow">UX case study</p><h1>${c.title}</h1><p class="line">${c.line}</p></div>
+      <p class="by">by <span>Vishnupriya R</span></p>`;
+  }
+</script>
+</body></html>

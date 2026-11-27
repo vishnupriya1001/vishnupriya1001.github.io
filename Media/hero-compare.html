@@ -1,0 +1,43 @@
+<!doctype html>
+<!-- Preview only: current vs lighter hero picture. Not linked from the site. -->
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Hero picture check</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" />
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #f9f3e8; font: 15px/1.5 Poppins, system-ui, sans-serif; color: #0a0a0a; padding: 28px 16px 60px; }
+  .wrap { max-width: 1200px; margin: 0 auto; }
+  h1 { font-size: 22px; } .lead { color: #4a433b; margin: 4px 0 24px; }
+  h2 { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #e2672b; margin: 30px 0 12px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  figure { background: #fffaf2; border-radius: 16px; padding: 14px; box-shadow: 0 10px 30px -22px rgba(40,30,10,.5); min-width: 0; }
+  figure img { display: block; width: 100%; height: auto; }
+  figcaption { display: flex; justify-content: space-between; margin-top: 10px; font-weight: 600; }
+  figcaption span { font-weight: 500; color: #4a433b; }
+  .new figcaption span { color: #1f8a4c; }
+  .zoom { aspect-ratio: 1 / 1; overflow: hidden; border-radius: 10px; background: #f9f3e8; }
+  .zoom img { width: 300%; max-width: none; transform: translate(-34%, -6%); }
+  @media (max-width: 700px) { .pair { grid-template-columns: 1fr; } }
+</style></head>
+<body><div class="wrap">
+  <h1>Hero picture: current vs lighter</h1>
+  <p class="lead">Same picture, same size. Only the file weight changes.</p>
+
+  <h2>At the size visitors see it</h2>
+  <div class="pair">
+    <figure><img src="../assets/avatar/hero-portrait.webp" alt="Current hero picture"><figcaption>Current <span>928 KB</span></figcaption></figure>
+    <figure class="new"><img src="../assets/avatar/hero-portrait-light.webp" alt="Lighter hero picture"><figcaption>Lighter <span>145 KB · 6× smaller</span></figcaption></figure>
+  </div>
+
+  <h2>Zoomed in 3× on the face (hardest place to hide a difference)</h2>
+  <div class="pair">
+    <figure><div class="zoom"><img src="../assets/avatar/hero-portrait.webp" alt=""></div><figcaption>Current <span>928 KB</span></figcaption></figure>
+    <figure class="new"><div class="zoom"><img src="../assets/avatar/hero-portrait-light.webp" alt=""></div><figcaption>Lighter <span>145 KB</span></figcaption></figure>
+  </div>
+
+  <h2>Phones get an even smaller copy</h2>
+  <div class="pair">
+    <figure><img src="../assets/avatar/hero-portrait.webp" alt="" style="max-width:375px;margin:auto"><figcaption>Current on a phone <span>928 KB</span></figcaption></figure>
+    <figure class="new"><img src="../assets/avatar/hero-portrait-800.webp" alt="" style="max-width:375px;margin:auto"><figcaption>Lighter on a phone <span>47 KB · 20× smaller</span></figcaption></figure>
+  </div>
+</div></body></html>

@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>weaveskart.com redesign — UX case study · Vishnupriya R</title>
+  <meta name="description" content="E-commerce redesign case study by Vishnupriya R: analysing and redesigning weaveskart.com for Looms &amp; Weaves, with before and after comparisons." />
+  <link rel="canonical" href="https://vishnupriya1001.github.io/ecommerce.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Vishnupriya R" />
+  <meta property="og:url" content="https://vishnupriya1001.github.io/ecommerce.html" />
+  <meta property="og:title" content="weaveskart.com redesign — UX case study · Vishnupriya R" />
+  <meta property="og:description" content="E-commerce redesign case study by Vishnupriya R: analysing and redesigning weaveskart.com for Looms &amp; Weaves, with before and after comparisons." />
+  <meta property="og:image" content="https://vishnupriya1001.github.io/assets/share/ecommerce.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Montserrat:wght@500;600;700;800&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/base.css?v=20261126s" />
+  <link rel="stylesheet" href="css/talk.css?v=20261125u" />
+  <link rel="stylesheet" href="css/case.css?v=20261126r" />
+  <link rel="stylesheet" href="css/gallery.css?v=20261125u" />
+  <link rel="icon" href="assets/img/logo.webp" />
+  <script>
+    var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches || /[?&]reduced-motion/.test(location.search);
+    if (reduced) document.documentElement.classList.add("reduced-motion");
+    else {
+      document.documentElement.classList.add("js-motion");
+      try { if (sessionStorage.getItem("pt") === "1") document.documentElement.classList.add("is-arriving"); } catch (e) {}
+      setTimeout(function () { if (!window.__motionStarted) document.documentElement.classList.remove("js-motion", "is-arriving"); }, 4000);
+    }
+  </script>
+</head>
+<body class="page-case page-eco">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav nav--split" data-nav>
+    <a class="nav__logo brand" href="index.html" aria-label="Vishnupriya — home">
+      <svg class="brand__mark" viewBox="42.7 0 172.2 182" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <path class="logo__frame" d="M51.0999 8.3999H179.9V137.2H51.0999V8.3999Z" stroke-width="2.8" stroke="#111111"/>
+        <path class="logo__h" d="M59.5 0H42.7V16.8H59.5V0Z" fill="#FF5A1F"/><path class="logo__h" d="M188.3 0H171.5V16.8H188.3V0Z" fill="#FF5A1F"/><path class="logo__h" d="M59.5 128.8H42.7V145.6H59.5V128.8Z" fill="#FF5A1F"/><path class="logo__h" d="M188.3 128.8H171.5V145.6H188.3V128.8Z" fill="#FF5A1F"/>
+        <path class="logo__v" d="M81.8999 42L115.5 106.4L149.1 42" stroke-width="16.8" stroke-miterlimit="12" stroke="#111111"/>
+        <path class="logo__cursor" d="M182.7 137.2V176.4L192.5 166.6L199.5 182L207.9 178.5L200.9 163.1H214.9L182.7 137.2Z" fill="#111111"/>
+      </svg>
+      <span class="brand__text" aria-hidden="true"><span class="brand__inner">
+        <span class="brand__name">Vishnupriya R</span>
+        <span class="brand__role">UI/UX Designer</span>
+      </span></span>
+    </a>
+    <nav class="nav__links" id="nav-links" aria-label="Primary" data-nav-links>
+      <span class="nav__frame" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <a href="index.html#work" aria-current="page">Work</a>
+      <a href="about.html">About</a>
+      <a href="index.html#skills">Skills</a>
+      <a class="nav__sheet-cta" href="#contact" data-talk>Let’s talk<svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 15l6-6M10 9h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </nav>
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="nav-links" data-nav-menu>
+      <span class="nav__menu-bars" aria-hidden="true"><span></span><span></span></span>
+      <span class="sr-only">Menu</span>
+    </button>
+    <a class="btn btn--amber nav__cta" href="#contact" data-talk>
+      Let’s talk
+      <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 15l6-6M10 9h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </header>
+
+  <main id="main" class="cs cs--eco">
+    <!-- ================= HERO ================= -->
+    <section class="eco-hero" aria-labelledby="cs-title">
+      <p class="cs-pill" data-reveal>Professional project · E-commerce redesign · Looms &amp; Weaves</p>
+      <h1 class="eco-hero__title" id="cs-title" data-reveal>Redesigning <span>weaveskart.com</span></h1>
+      <p class="cs-hero__lead eco-hero__lead" data-reveal>Turning an existing handloom and organic-products store into a calmer, warmer and easier place to shop — without losing what the brand stands for.</p>
+      <ul class="cs-chips eco-hero__chips" data-reveal>
+        <li><span>Role ·</span> Sole UI/UX Designer</li><li>Desktop website</li><li>24 pages</li><li>Figma</li>
+      </ul>
+      <div class="eco-hero__stage" data-reveal>
+        <figure class="eco-hero__old"><span class="oldshot"><img src="assets/ecommerce/old/old-2.webp?v=2" alt="The old weaveskart.com header and mega menu" loading="lazy" /></span><figcaption>Before</figcaption></figure>
+        <div class="eco-hero__new"><span class="laptop"><span class="laptop__inner"><span class="laptop__lid"><i class="laptop__cam" aria-hidden="true"></i><span class="laptop__screen"><img src="assets/ecommerce/thumbs/home.webp?v=2" width="960" height="600" alt="Redesigned weaveskart.com home page" /></span></span><span class="laptop__base" aria-hidden="true"></span></span></span><span class="eco-hero__after">After</span></div>
+      </div>
+      <div class="cs-hero__actions eco-hero__actions" data-reveal>
+        <a class="btn btn--amber" href="#before-after" data-gallery-open="ecommerce">View all pages</a>
+        <a class="cs-link" href="#before-after">Jump to before &amp; after</a>
+      </div>
+    </section>
+
+    <nav class="cs-toc eco-toc" aria-label="Case study chapters">
+      <a href="#context">Context</a><a href="#analysis">Analysis</a><a href="#redesign">Redesign</a><a href="#before-after">Before &amp; after</a><a href="#final">Final UI</a><a href="#reflection">Reflection</a>
+    </nav>
+
+    <!-- ================= AT A GLANCE: the case study in three lines ================= -->
+    <section class="cs-tldr" aria-label="Case study at a glance" data-reveal>
+      <p class="cs-tldr__label">At a glance</p>
+      <dl class="cs-tldr__grid">
+        <div class="cs-tldr__item"><dt>Problem</dt><dd>weaveskart.com felt dated and hard to shop: a mega menu that showed everything at once, busy product cards and a category tree several levels deep.</dd></div>
+        <div class="cs-tldr__item"><dt>What I did</dt><dd>As the sole designer, I audited the old site, pinned down five specific problems and redesigned 24 desktop pages in Figma, from home to checkout, structuring product layouts for 100+ listings and supporting the HTML, CSS and Bootstrap build.</dd></div>
+        <div class="cs-tldr__item"><dt>Outcome</dt><dd>A complete redesign proposal: one category bar instead of a multi-level mega menu, filters instead of folders, and a side cart for a shorter path to buy. Development is currently on hold.</dd></div>
+      </dl>
+    </section>
+
+    <!-- ================= CONTEXT ================= -->
+    <div id="context">
+      <section class="cs-sec">
+        <h2 class="cs-eyebrow" data-reveal><span>01</span><span class="cs-eyebrow__rule" aria-hidden="true"></span><span>Project overview</span></h2>
+        <h3 class="cs-title cs-title--wide" data-reveal>A real store, a real brief, one designer.</h3>
+        <dl class="eco-facts">
+          <div data-reveal><dt>Company</dt><dd>Looms &amp; Weaves (LAW India) · weaveskart.com</dd></div>
+          <div data-reveal><dt>Project</dt><dd>Redesign of the existing e-commerce website</dd></div>
+          <div data-reveal><dt>My role</dt><dd>Sole UI/UX designer · some help with the WordPress build</dd></div>
+          <div data-reveal><dt>Scope</dt><dd>24 desktop pages, from home to checkout, account, brand and policy pages</dd></div>
+          <div data-reveal><dt>Tool</dt><dd>Figma</dd></div>
+          <div data-reveal><dt>Status</dt><dd>Design proposal · development is on hold</dd></div>
+        </dl>
+      </section>
+
+      <section class="cs-sec cs-split">
+        <div>
+          <h2 class="cs-eyebrow" data-reveal><span>02</span><span class="cs-eyebrow__rule" aria-hidden="true"></span><span>Background</span></h2>
+          <h3 class="cs-title" data-reveal>Improve what exists, don’t start over.</h3>
+          <p class="cs-body" data-reveal>Looms &amp; Weaves is a woman-led social enterprise, founded in 2010, that sells handloom textiles, organic food, homemade treats and Ayurvedic wellness products through weaveskart.com.</p>
+          <p class="cs-body" data-reveal>The company felt the existing website wasn’t attractive and was sometimes not user-friendly. My task was to redesign it and improve the overall experience and interface — improving the existing store, not inventing a new product.</p>
+        </div>
+        <div class="eco-quote" data-reveal>
+          <p class="cs-mini">The brief, in short</p>
+          <p>“Make the website more attractive and easier to use.”</p>
+          <span>— paraphrased from the company’s feedback</span>
+        </div>
+      </section>
+
+      <section class="cs-sec">
+        <h2 class="cs-eyebrow" data-reveal><span>03</span><span class="cs-eyebrow__rule" aria-hidden="true"></span><span>Objectives</span></h2>
+        <h3 class="cs-title" data-reveal>Two kinds of goals.</h3>
+        <div class="eco-goals">
+          <div class="eco-goals__col" data-reveal>
+            <p class="cs-mini">From the company</p>
+            <ul><li>A more attractive website</li><li>An easier, friendlier shopping experience</li><li>Keep the full catalogue and the brand’s values</li></ul>
+          </div>
+          <div class="eco-goals__col eco-goals__col--mine" data-reveal>
+            <p class="cs-mini">Design objectives I set</p>
+            <ul><li>Make finding products simpler</li><li>Give products room and a consistent look</li><li>Shorten and clarify the path to checkout</li><li>Tell the brand story and build trust</li></ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= ANALYSIS ================= -->
+    <div id="analysis">
+      <section class="cs-sec">
+        <h2 class="cs-eyebrow" data-reveal><span>04</span><span class="cs-eyebrow__rule" aria-hidden="true"></span><span>Problems &amp; solutions</span></h2>
+        <h3 class="cs-title cs-title--wide" data-reveal>Every problem, shown — and solved.</h3>
+        <p class="cs-body cs-body--wide" data-reveal>The company felt the old website wasn’t attractive and was sometimes not user-friendly. Going through the old screens, I found five specific problems. Each one is shown below on the real old screen, next to the redesigned screen that solves it. Orange boxes mark the problem; green boxes mark the fix.</p>
+        <div class="pairs">
+        <article class="pair" data-reveal>
+          <header class="pair__head"><span class="pair__num">01</span><p class="cs-mini">Navigation & menu</p><h4>A menu that showed everything at once <span aria-hidden="true">→</span> <em>One category bar, grouped sub-menus</em></h4></header>
+          <div class="pair__row">
+            <figure class="pair__side">
+              <span class="bframe bframe--old"><span class="bframe__bar" aria-hidden="true"><i></i><i></i><i></i><b>weaveskart.com</b></span><span class="bframe__view"><img src="assets/ecommerce/compare/menu-old.webp?v=2" alt="Old website: navigation & menu" loading="lazy" /><span class="hl hl--old" style="left:0.5%;top:7%;width:15%;height:91%"></span><span class="hl hl--old" style="left:17%;top:8%;width:26%;height:90%"></span><span class="hl hl--old" style="left:45%;top:13%;width:52.5%;height:78%"></span></span></span>
+              <figcaption><span class="pair__tag pair__tag--old">Before · problem</span><p>The mega menu opened a category list, Men and Women columns and a row of product cards together — a lot to scan before choosing where to go.</p></figcaption>
+            </figure>
+            <figure class="pair__side">
+              <span class="bframe bframe--new"><span class="bframe__bar" aria-hidden="true"><i></i><i></i><i></i><b>weaveskart.com</b></span><span class="bframe__view"><img src="assets/ecommerce/compare/menu-new.webp?v=2" alt="Redesign: navigation & menu" loading="lazy" /><span class="hl hl--new" style="left:16.6%;top:3%;width:13.2%;height:14%"></span><span class="hl hl--new" style="left:4.5%;top:21%;width:90%;height:9%"></span><span class="hl hl--new" style="left:84.5%;top:2%;width:13%;height:15%"></span></span></span>
+              <figcaption><span class="pair__tag pair__tag--new">After · my solution</span><p>One olive category bar. Hovering a category opens a clean panel with sub-categories grouped under clear headings — Bed Linen, Bath Linen, Kitchen, Home Decor, Kitchen Luxe — and the active category is marked with a white pill. Account, wishlist and cart become simple icons.</p></figcaption>
+            </figure>
+          </div>
+        </article>
+        <article class="pair" data-reveal>
+          <header class="pair__head"><span class="pair__num">02</span><p class="cs-mini">Product cards</p><h4>Busy, loud product cards <span aria-hidden="true">→</span> <em>Calm cards that let the product lead</em></h4></header>
+          <div class="pair__row">
+            <figure class="pair__side">
+              <span class="bframe bframe--old"><span class="bframe__bar" aria-hidden="true"><i></i><i></i><i></i><b>weaveskart.com</b></span><span class="bframe__view"><img src="assets/ecommerce/compare/cards-old.webp?v=2" alt="Old website: product cards" loading="lazy" /><span class="hl hl--old" style="left:0.8%;top:2%;width:10.5%;height:9%"></span><span class="hl hl--old" style="left:0.8%;top:86%;width:98%;height:13.5%"></span></span></span>
+              <figcaption><span class="pair__tag pair__tag--old">Before · problem</span><p>Bright lime discount badges, crossed-out prices, category text and full-width uppercase ADD TO CART buttons compete in every card, and products are cut-outs on white.</p></figcaption>
+            </figure>
+            <figure class="pair__side">
+              <span class="bframe bframe--new"><span class="bframe__bar" aria-hidden="true"><i></i><i></i><i></i><b>weaveskart.com</b></span><span class="bframe__view"><img src="assets/ecommerce/compare/cards-new.webp?v=2" alt="Redesign: product cards" loading="lazy" /><span class="hl hl--new" style="left:1.2%;top:1.5%;width:23%;height:96%"></span></span></span>
+              <figcaption><span class="pair__tag pair__tag--new">After · my solution</span><p>Products sit on warm lifestyle photos in rounded cards. The offer becomes a small tag, the wishlist a quiet heart, and Add to Cart a compact olive button.</p></figcaption>
+            </figure>
+          </div>
+        </article>
+        <article class="pair" data-reveal>
+          <header class="pair__head"><span class="pair__num">03</span><p class="cs-mini">Finding products</p><h4>A sidebar nested several levels deep <span aria-hidden="true">→</span> <em>Filters beside a clean grid</em></h4></header>
+          <div class="pair__row">
+            <figure class="pair__side">
+              <span class="bframe bframe--old"><span class="bframe__bar" aria-hidden="true"><i></i><i></i><i></i><b>weaveskart.com</b></span><span class="bframe__view"><img src="assets/ecommerce/compare/category-old.webp?v=2" alt="Old website: finding products" loading="lazy" /><span class="hl hl--old" style="left:0%;top:6%;width:27.5%;height:94%"></span></span></span>
+              <figcaption><span class="pair__tag pair__tag--old">Before · problem</span><p>Narrowing down meant drilling through Clothing › Men › Ethnic Wear › product type. In the screens I reviewed, there was no quick way to filter by price or availability.</p></figcaption>
+            </figure>
+            <figure class="pair__side">
+              <span class="bframe bframe--new"><span class="bframe__bar" aria-hidden="true"><i></i><i></i><i></i><b>weaveskart.com</b></span><span class="bframe__view"><img src="assets/ecommerce/compare/category-new.webp?v=2" alt="Redesign: finding products" loading="lazy" /><span class="hl hl--new" style="left:10.2%;top:24%;width:11.6%;height:40%"></span></span></span>
+              <figcaption><span class="pair__tag pair__tag--new">After · my solution</span><p>Availability, price-range and category filters sit beside the product grid, so shoppers narrow results in a click instead of digging through folders.</p></figcaption>
+            </figure>
+          </div>
+        </article>
+        <article class="pair" data-reveal>
+          <header class="pair__head"><span class="pair__num">04</span><p class="cs-mini">Sign in</p><h4>A plain slide-out form <span aria-hidden="true">→</span> <em>A login page that gives a reason to join</em></h4></header>
+          <div class="pair__row pair__row--narrow">
+            <figure class="pair__side">
+              <span class="bframe bframe--old"><span class="bframe__bar" aria-hidden="true"><i></i><i></i><i></i><b>weaveskart.com</b></span><span class="bframe__view"><img src="assets/ecommerce/compare/signin-old.webp?v=2" alt="Old website: sign in" loading="lazy" /><span class="hl hl--old" style="left:2%;top:13%;width:94%;height:58%"></span></span></span>
+              <figcaption><span class="pair__tag pair__tag--old">Before · problem</span><p>Sign-in was a narrow slide-out panel with just the form — nothing about the brand or why to create an account.</p></figcaption>
+            </figure>
+            <figure class="pair__side">
+              <span class="bframe bframe--new"><span class="bframe__bar" aria-hidden="true"><i></i><i></i><i></i><b>weaveskart.com</b></span><span class="bframe__view"><img src="assets/ecommerce/compare/signin-new.webp?v=2" alt="Redesign: sign in" loading="lazy" /><span class="hl hl--new" style="left:50.5%;top:3%;width:47%;height:95%"></span><span class="hl hl--new" style="left:5%;top:80%;width:43%;height:15%"></span></span></span>
+              <figcaption><span class="pair__tag pair__tag--new">After · my solution</span><p>A full login page: the form beside a panel of brand benefits (authentic products, fast delivery, best prices), with Google and Facebook sign-in.</p></figcaption>
+            </figure>
+          </div>
+        </article>
+        <article class="pair" data-reveal>
+          <header class="pair__head"><span class="pair__num">05</span><p class="cs-mini">Offers</p><h4>A clip-art offer banner <span aria-hidden="true">→</span> <em>A bolder, clearer offer</em></h4></header>
+          <div class="pair__row">
+            <figure class="pair__side">
+              <span class="bframe bframe--old"><span class="bframe__bar" aria-hidden="true"><i></i><i></i><i></i><b>weaveskart.com</b></span><span class="bframe__view"><img src="assets/ecommerce/compare/offer-old.webp?v=2" alt="Old website: offers" loading="lazy" /><span class="hl hl--old" style="left:1%;top:3%;width:18%;height:56%"></span><span class="hl hl--old" style="left:0.5%;top:62%;width:99%;height:37%"></span></span></span>
+              <figcaption><span class="pair__tag pair__tag--old">Before · problem</span><p>The free-shipping offer relied on clip-art, with the marketplace logos sitting in a separate strip below.</p></figcaption>
+            </figure>
+            <figure class="pair__side">
+              <span class="bframe bframe--new"><span class="bframe__bar" aria-hidden="true"><i></i><i></i><i></i><b>weaveskart.com</b></span><span class="bframe__view"><img src="assets/ecommerce/compare/offer-new.webp?v=2" alt="Redesign: offers" loading="lazy" /><span class="hl hl--new" style="left:5%;top:12%;width:56%;height:40%"></span><span class="hl hl--new" style="left:5%;top:60%;width:64%;height:28%"></span></span></span>
+              <figcaption><span class="pair__tag pair__tag--new">After · my solution</span><p>A bold banner with clear hierarchy — the headline, the conditions and the marketplace logos together in one block.</p></figcaption>
+            </figure>
+          </div>
+        </article>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= REDESIGN ================= -->
+    <div id="redesign">
+      <section class="cs-sec">
+        <h2 class="cs-eyebrow" data-reveal><span>05</span><span class="cs-eyebrow__rule" aria-hidden="true"></span><span>Redesign strategy</span></h2>
+        <h3 class="cs-title" data-reveal>Four moves.</h3>
+        <ol class="cs-goals eco-moves">
+          <li data-reveal><span>01</span><h4>Calm the visual layer</h4><p>Olive and cream instead of bright lime, lifestyle photography, rounded cards.</p></li>
+          <li data-reveal><span>02</span><h4>Simplify finding</h4><p>One rounded category bar, prominent search and side filters.</p></li>
+          <li data-reveal><span>03</span><h4>Shorten the path to buy</h4><p>A side cart, a clear cart table and a Cart → Address → Payment tracker.</p></li>
+          <li data-reveal><span>04</span><h4>Tell the story</h4><p>Why choose us, reviews, values and full brand and policy pages.</p></li>
+        </ol>
+      </section>
+
+      <section class="cs-sec">
+        <h2 class="cs-eyebrow" data-reveal><span>06</span><span class="cs-eyebrow__rule" aria-hidden="true"></span><span>Information architecture</span></h2>
+        <h3 class="cs-title cs-title--wide" data-reveal>A store, a brand and a business — organised.</h3>
+        <p class="cs-doc" data-reveal><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5m0 3v.01M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Note: the information architecture, user flow and wireframes in this case study were documented after the design, from the final pages.</p>
+        <div class="eco-map" data-reveal>
+          <span class="eco-map__root">Home</span>
+          <div class="eco-map__cols">
+            <div><b>Shop</b><ul><li>10 categories in the menu</li><li>Category listing + filters</li><li>Product page</li><li>Wishlist</li></ul></div>
+            <div><b>Checkout</b><ul><li>Side cart</li><li>Shopping cart</li><li>Address &amp; offers</li><li>Payment</li></ul></div>
+            <div><b>Account</b><ul><li>Login</li><li>Sign up</li></ul></div>
+            <div><b>Business</b><ul><li>Bulk &amp; corporate orders</li><li>Customised orders</li><li>Partner with us</li></ul></div>
+            <div><b>Company</b><ul><li>About us</li><li>Careers · Internship</li><li>Volunteers</li><li>Contact us</li></ul></div>
+            <div><b>Policies</b><ul><li>Shipping &amp; delivery</li><li>International shipping</li><li>Refund · Return &amp; exchange</li><li>Privacy</li></ul></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cs-sec">
+        <h2 class="cs-eyebrow" data-reveal><span>07</span><span class="cs-eyebrow__rule" aria-hidden="true"></span><span>User flow</span></h2>
+        <h3 class="cs-title" data-reveal>From browsing to buying.</h3>
+        <ol class="eco-flow" data-reveal>
+          <li><b>Home</b><span>Category bar or search</span></li>
+          <li><b>Category listing</b><span>Filter by price, availability</span></li>
+          <li><b>Product</b><span>Size, quantity, wishlist</span></li>
+          <li><b>Side cart</b><span>Keep shopping or check out</span></li>
+          <li><b>Cart</b><span>Review items and total</span></li>
+          <li><b>Address &amp; offers</b><span>Apply a coupon</span></li>
+          <li><b>Payment</b><span>Last step</span></li>
+        </ol>
+      </section>
+
+      <section class="cs-band">
+        <div class="cs-band__inner">
+          <h2 class="cs-eyebrow cs-eyebrow--light" data-reveal><span>08</span><span class="cs-eyebrow__rule" aria-hidden="true"></span><span>Wireframes</span></h2>
+          <h3 class="cs-title" data-reveal>The skeleton of the three key pages.</h3>
+          <p class="cs-body cs-body--wide" data-reveal>Stripped back to boxes, the structure is simple: one header, one menu, then a single clear job per page.</p>
+          <div class="eco-wires">
+            <figure data-reveal><span class="laptop laptop--wire"><span class="laptop__inner"><span class="laptop__lid"><i class="laptop__cam" aria-hidden="true"></i><span class="laptop__screen lw"><i class="lw-bar"></i><i class="lw-nav"></i><i class="lw-hero"></i><span class="lw-row"><i></i><i></i><i></i><i></i></span><span class="lw-row"><i></i><i></i><i></i><i></i></span></span></span><span class="laptop__base" aria-hidden="true"></span></span></span><figcaption>Home</figcaption></figure>
+            <figure data-reveal><span class="laptop laptop--wire"><span class="laptop__inner"><span class="laptop__lid"><i class="laptop__cam" aria-hidden="true"></i><span class="laptop__screen lw"><i class="lw-bar"></i><i class="lw-nav"></i><i class="lw-title"></i><span class="lw-split"><span class="lw-side"><i></i><i></i><i></i><i></i><i></i></span><span class="lw-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span></span></span><span class="laptop__base" aria-hidden="true"></span></span></span><figcaption>Category listing</figcaption></figure>
+            <figure data-reveal><span class="laptop laptop--wire"><span class="laptop__inner"><span class="laptop__lid"><i class="laptop__cam" aria-hidden="true"></i><span class="laptop__screen lw"><i class="lw-bar"></i><i class="lw-nav"></i><i class="lw-title"></i><span class="lw-pdp"><span class="lw-thumbs"><i></i><i></i></span><i class="lw-photo"></i><span class="lw-info"><i class="lw-l1"></i><i class="lw-l2"></i><span class="lw-sizes"><i></i><i></i><i></i><i></i><i></i></span><i class="lw-btn"></i><i class="lw-btn lw-btn--o"></i></span></span></span></span><span class="laptop__base" aria-hidden="true"></span></span></span><figcaption>Product</figcaption></figure>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= BEFORE & AFTER ================= -->
+    <section class="cs-sec" id="before-after">
+      <h2 class="cs-eyebrow" data-reveal><span>09</span><span class="cs-eyebrow__rule" aria-hidden="true"></span><span>Before &amp; after</span></h2>
+      <h3 class="cs-title cs-title--wide" data-reveal>Drag to see what changed.</h3>
+      <p class="cs-body cs-body--wide" data-reveal>Two of the pairs, side by side in one frame — drag the handle to compare.</p>
+      <figure class="cs-compare-slider" data-compare style="--ratio:1107/700" data-reveal>
+          <div class="cs-cmp">
+            <img class="cs-cmp__new" src="assets/ecommerce/compare/category-new.webp?v=2" alt="Redesign: category page" loading="lazy" />
+            <div class="cs-cmp__old" data-compare-old><img src="assets/ecommerce/compare/category-old.webp?v=2" alt="Old website: category page" loading="lazy" /></div>
+            <span class="cs-cmp__tag cs-cmp__tag--old">Before</span><span class="cs-cmp__tag cs-cmp__tag--new">After</span>
+            <span class="cs-cmp__handle" data-compare-handle aria-hidden="true"><i></i></span>
+            <input class="cs-cmp__range" type="range" min="0" max="100" value="50" aria-label="Drag to compare the old and new category page" data-compare-range />
+          </div>
+          <figcaption><b>Nested sidebar</b> → <b>Filters + clean grid</b></figcaption>
+        </figure>
+      <figure class="cs-compare-slider" data-compare style="--ratio:1600/377" data-reveal>
+          <div class="cs-cmp">
+            <img class="cs-cmp__new" src="assets/ecommerce/compare/offer-new.webp?v=2" alt="Redesign: free-shipping banner" loading="lazy" />
+            <div class="cs-cmp__old" data-compare-old><img src="assets/ecommerce/compare/offer-old.webp?v=2" alt="Old website: free-shipping banner" loading="lazy" /></div>
+            <span class="cs-cmp__tag cs-cmp__tag--old">Before</span><span class="cs-cmp__tag cs-cmp__tag--new">After</span>
+            <span class="cs-cmp__handle" data-compare-handle aria-hidden="true"><i></i></span>
+            <input class="cs-cmp__range" type="range" min="0" max="100" value="50" aria-label="Drag to compare the old and new free-shipping banner" data-compare-range />
+          </div>
+          <figcaption><b>Clip-art banner</b> → <b>Bolder offer with marketplace logos</b></figcaption>
+        </figure>
+    </section>
+
+    <!-- ================= FINAL UI ================= -->
+    <div id="final">
+      <section class="cs-sec">
+        <h2 class="cs-eyebrow" data-reveal><span>10</span><span class="cs-eyebrow__rule" aria-hidden="true"></span><span>Final UI</span></h2>
+        <h3 class="cs-title cs-title--wide" data-reveal>A home page that sells and tells.</h3>
+        <p class="cs-body cs-body--wide" data-reveal>Scroll inside the laptop to see the full home page: hero, why choose us, best sellers, gifting, exclusive offers, free shipping, reviews and the footer.</p>
+        <div class="eco-feature" data-reveal><span class="laptop"><span class="laptop__inner"><span class="laptop__lid"><i class="laptop__cam" aria-hidden="true"></i><span class="laptop__screen laptop__screen--scroll" data-lenis-prevent tabindex="0" aria-label="Full redesigned home page, scrollable"><img src="assets/ecommerce/pages/home.webp?v=2" width="1440" alt="Full redesigned home page" loading="lazy" /></span></span><span class="laptop__base" aria-hidden="true"></span></span></span><p class="eco-scrollhint">Scroll inside the screen ↕</p></div>
+      </section>
+
+      <section class="cs-sec">
+        <h3 class="cs-title" data-reveal>The shopping path.</h3>
+        <ul class="eco-path">
+          <li data-reveal><span class="laptop"><span class="laptop__inner"><span class="laptop__lid"><i class="laptop__cam" aria-hidden="true"></i><span class="laptop__screen"><img src="assets/ecommerce/thumbs/listing.webp?v=2" width="960" height="600" alt="Category listing" loading="lazy" /></span></span><span class="laptop__base" aria-hidden="true"></span></span></span><b>Category listing</b><span>Filters on the left, a four-column grid and a grid-size switch.</span></li>
+          <li data-reveal><span class="laptop"><span class="laptop__inner"><span class="laptop__lid"><i class="laptop__cam" aria-hidden="true"></i><span class="laptop__screen"><img src="assets/ecommerce/thumbs/product-sidecart.webp?v=2" width="960" height="600" alt="Product page with side cart" loading="lazy" /></span></span><span class="laptop__base" aria-hidden="true"></span></span></span><b>Product + side cart</b><span>Add to cart opens a side cart without leaving the page.</span></li>
+          <li data-reveal><span class="laptop"><span class="laptop__inner"><span class="laptop__lid"><i class="laptop__cam" aria-hidden="true"></i><span class="laptop__screen"><img src="assets/ecommerce/thumbs/address.webp?v=2" width="960" height="600" alt="Address and offers step" loading="lazy" /></span></span><span class="laptop__base" aria-hidden="true"></span></span></span><b>Address &amp; offers</b><span>A progress tracker, coupon cards and the order summary.</span></li>
+        </ul>
+      </section>
+
+      <section class="cs-sec">
+        <h3 class="cs-title" data-reveal>Beyond the shop.</h3>
+        <p class="cs-body cs-body--wide" data-reveal>Business and company pages share one calm template: a centred title, a short introduction and cards for the key points.</p>
+        <ul class="eco-pages">
+          <li data-reveal><span class="laptop"><span class="laptop__inner"><span class="laptop__lid"><i class="laptop__cam" aria-hidden="true"></i><span class="laptop__screen"><img src="assets/ecommerce/thumbs/about.webp?v=2" width="960" height="600" alt="About us" loading="lazy" /></span></span><span class="laptop__base" aria-hidden="true"></span></span></span><span>About us</span></li>
+          <li data-reveal><span class="laptop"><span class="laptop__inner"><span class="laptop__lid"><i class="laptop__cam" aria-hidden="true"></i><span class="laptop__screen"><img src="assets/ecommerce/thumbs/bulk.webp?v=2" width="960" height="600" alt="Bulk orders" loading="lazy" /></span></span><span class="laptop__base" aria-hidden="true"></span></span></span><span>Bulk orders</span></li>
+          <li data-reveal><span class="laptop"><span class="laptop__inner"><span class="laptop__lid"><i class="laptop__cam" aria-hidden="true"></i><span class="laptop__screen"><img src="assets/ecommerce/thumbs/careers.webp?v=2" width="960" height="600" alt="Careers" loading="lazy" /></span></span><span class="laptop__base" aria-hidden="true"></span></span></span><span>Careers</span></li>
+          <li data-reveal><span class="laptop"><span class="laptop__inner"><span class="laptop__lid"><i class="laptop__cam" aria-hidden="true"></i><span class="laptop__screen"><img src="assets/ecommerce/thumbs/contact.webp?v=2" width="960" height="600" alt="Contact us" loading="lazy" /></span></span><span class="laptop__base" aria-hidden="true"></span></span></span><span>Contact us</span></li>
+        </ul>
+        <p class="cs-center" data-reveal><a class="btn btn--amber" href="#final" data-gallery-open="ecommerce">See all 24 pages</a></p>
+      </section>
+
+      <section class="cs-sec">
+        <h2 class="cs-eyebrow" data-reveal><span>11</span><span class="cs-eyebrow__rule" aria-hidden="true"></span><span>Responsive approach</span></h2>
+        <h3 class="cs-title cs-title--wide" data-reveal>The same structure, folded for smaller screens.</h3>
+        <p class="cs-body cs-body--wide" data-reveal>The layout was designed to reflow: the category bar becomes a scrollable row, filters move into a panel, and the product grid drops from four columns to three on tablet and two on mobile.</p>
+        <div class="eco-devices" data-reveal>
+          <figure class="eco-devices__tablet"><span class="tablet"><span class="tablet__body"><span class="tablet__screen mw"><i class="mw-bar"></i><i class="mw-navrow"></i><i class="mw-hero"></i><span class="mw-grid mw-grid--3"><i></i><i></i><i></i><i></i><i></i><i></i></span></span></span></span><figcaption>Tablet · 3 columns</figcaption></figure>
+          <figure class="eco-devices__phone"><span class="iphone"><span class="iphone__body"><span class="mw mw--phone"><i class="mw-bar"></i><i class="mw-search"></i><i class="mw-hero"></i><span class="mw-chips"><i></i><i></i><i></i><i></i></span><span class="mw-grid"><i></i><i></i><i></i><i></i></span><i class="mw-nav"></i></span><i class="iphone__island" aria-hidden="true"></i></span></span><figcaption>Mobile · 2 columns</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="cs-sec">
+        <h2 class="cs-eyebrow" data-reveal><span>12</span><span class="cs-eyebrow__rule" aria-hidden="true"></span><span>Design decisions</span></h2>
+        <h3 class="cs-title" data-reveal>Why it looks the way it does.</h3>
+        <div class="eco-decisions">
+          <div data-reveal><h4>Olive &amp; cream palette</h4><p>Earthy colours suit handloom, organic and handmade products, and let product photos stand out instead of the interface.</p></div>
+          <div data-reveal><h4>One rounded category bar</h4><p>All ten categories stay visible, so shoppers can jump straight in without opening a heavy menu.</p></div>
+          <div data-reveal><h4>Filters, not folders</h4><p>Availability, price and category filters narrow results faster than a deep category tree.</p></div>
+          <div data-reveal><h4>Lifestyle photography</h4><p>Products shown in use feel more premium and more real than cut-outs on white.</p></div>
+          <div data-reveal><h4>Side cart</h4><p>Adding to cart doesn’t interrupt browsing; checkout is one tap away.</p></div>
+          <div data-reveal><h4>Visible offers</h4><p>Coupon cards (LAW5–LAW20) and the running offer strip make discounts easy to find and apply.</p></div>
+          <div data-reveal><h4>Two-panel login</h4><p>Brand benefits beside the form give a reason to create an account.</p></div>
+          <div data-reveal><h4>Trust on the home page</h4><p>Why choose us, customer reviews and values like “ethically made” and “locally sourced” support the brand.</p></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= REFLECTION ================= -->
+    <section class="cs-sec" id="reflection">
+      <h2 class="cs-eyebrow" data-reveal><span>13</span><span class="cs-eyebrow__rule" aria-hidden="true"></span><span>Challenges, learnings &amp; outcome</span></h2>
+      <h3 class="cs-title cs-title--wide" data-reveal>Redesigning is about respecting what’s already there.</h3>
+      <div class="cs-reflect">
+        <div class="cs-reflect__card" data-reveal>
+          <p class="cs-mini">Challenges</p>
+          <ul>
+            <li><b>A very mixed catalogue.</b> Clothing, food, beauty, furniture and pooja essentials all had to fit one system.</li>
+            <li><b>Modern, but still heritage.</b> Making the site feel fresh without losing its handmade, traditional character.</li>
+            <li><b>Lots of content pages.</b> Business, company and policy pages needed one consistent, readable template.</li>
+          </ul>
+        </div>
+        <div class="cs-reflect__card" data-reveal>
+          <p class="cs-mini">What I learned</p>
+          <ul>
+            <li><b>Analyse before redesigning.</b> Reading the old site closely showed what to keep, not just what to change.</li>
+            <li><b>Real projects have real constraints.</b> A live catalogue, business needs and a platform shape every decision.</li>
+            <li><b>Consistency scales.</b> Shared headers, cards and templates kept 24 pages feeling like one site.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="eco-outcome" data-reveal>
+        <p class="cs-mini">Outcome</p>
+        <ul>
+          <li><b>24</b><span>desktop pages redesigned, from home to checkout, account, brand and policies</span></li>
+          <li><b>100+</b><span>product listings structured into the new layouts</span></li>
+          <li><b>1</b><span>designer — the complete UI/UX of the redesign</span></li>
+        </ul>
+        <p>The full redesign was delivered as a design proposal, and I helped a little with building it in WordPress. The company has since put development on hold, so the live website still uses the old design.</p>
+      </div>
+    </section>
+
+    <section class="cs-end">
+      <p class="cs-mini" data-reveal>End of the case study</p>
+      <p class="cs-end__line" data-reveal>Good redesign keeps the soul and fixes the friction.</p>
+
+    
+      <div class="signoff" data-signoff>
+        <div class="signoff__stage" data-so-stage>
+          <div class="signoff__frame" data-so-frame>
+            <span class="signoff__outline" aria-hidden="true"></span>
+            <span class="signoff__handle signoff__handle--tl" aria-hidden="true"></span><span class="signoff__handle signoff__handle--tr" aria-hidden="true"></span>
+            <span class="signoff__handle signoff__handle--bl" aria-hidden="true"></span><span class="signoff__handle signoff__handle--br" aria-hidden="true"></span>
+            <p class="signoff__line">Same store. Calmer, clearer, kinder to shop.</p>
+          </div>
+          <p class="signoff__sig">Every screen starts with one question — <em>how will this feel for them?</em><span>— Vishnupriya</span></p>
+          <svg class="signoff__wire" data-so-wire aria-hidden="true"><defs><mask id="so-wire-mask" maskUnits="userSpaceOnUse"><path data-so-wire-mask fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/></mask></defs><path data-so-wire-path mask="url(#so-wire-mask)" fill="none"/><path data-so-wire-head fill="none"/></svg>
+          <p class="signoff__eyebrow">Up next</p>
+          <div class="signoff__actions">
+            <a class="btn btn--amber signoff__next" href="laundry.html" data-so-next>Open the next story <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="signoff__talk" href="#contact" data-talk>Let’s design something together</a>
+          </div>
+          <button class="cbuddy" type="button" data-so-buddy aria-label="Say hi to the cursor buddy">
+            <svg class="cbuddy__svg" viewBox="0 0 56 76" aria-hidden="true">
+              <path class="cbuddy__shadow" d="M10 72 h30" stroke="#000" stroke-width="5" stroke-linecap="round" opacity=".08"/>
+              <path class="cbuddy__body" d="M6 4 L6 60 L19 48 L29 70 L40 65 L30 44 L48 44 Z" fill="#ff5a1f" stroke="#231a14" stroke-width="3" stroke-linejoin="round"/>
+              <ellipse cx="12" cy="40" rx="3.6" ry="2.2" fill="#ffb199" opacity=".9"/><ellipse cx="29" cy="40" rx="3.6" ry="2.2" fill="#ffb199" opacity=".9"/>
+              <g class="cbuddy__eyes"><circle cx="14" cy="32" r="4.4" fill="#fff"/><circle cx="26" cy="32" r="4.4" fill="#fff"/>
+                <g class="cbuddy__pupils" data-so-pupils><circle cx="14.6" cy="32.4" r="2.2" fill="#231a14"/><circle cx="26.6" cy="32.4" r="2.2" fill="#231a14"/></g></g>
+              <path d="M17 39 q3 3 6 0" fill="none" stroke="#231a14" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span class="cbuddy__tag" data-so-tag>Vishnupriya</span>
+            <span class="cbuddy__confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-more" aria-labelledby="more-title">
+      <h2 class="cs-more__title" id="more-title" data-reveal>Two more stories to explore</h2>
+      <div class="cs-more__grid">
+        <a class="cs-card" href="laundry.html" data-reveal>
+          <img src="assets/work/laundry.webp" width="1000" height="667" alt="Laundry app shown on a phone held in hand" loading="lazy" />
+          <span class="cs-card__meta">UX case study</span>
+          <span class="cs-card__title">Laundry Service App</span>
+        </a>
+        <a class="cs-card" href="period.html" data-reveal>
+          <img src="assets/work/period.webp" width="1000" height="667" alt="Period wellness app on a phone standing on a rock" loading="lazy" />
+          <span class="cs-card__meta">UX case study</span>
+          <span class="cs-card__title">Period Wellness App</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer" id="contact">
+    <span class="footer__glow" aria-hidden="true"></span>
+    <div class="footer__top">
+      <div class="footer__intro">
+        <p class="footer__eyebrow">Get in touch</p>
+        <h2 class="footer__title">Let’s work <em>together</em></h2>
+        <p class="footer__sub">Have a project in mind, a job opportunity, or just want to say hi? I’d love to hear from you!</p>
+      </div>
+      <div class="footer__actions">
+        <button class="footer__mail" type="button" data-copy="imvishnupriyar@gmail.com" data-cursor="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 6.5 12 13l8.5-6.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span data-copy-label>imvishnupriyar@gmail.com</span></button>
+        <a class="btn footer__resume" href="resume.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 3.5v4h4M9.5 12h6M9.5 15.5h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>View resume</a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <nav class="footer__links" aria-label="Footer"><a href="index.html#work">Work</a><a href="about.html">About</a><a href="index.html#skills">Skills</a><a href="resume.html">Resume</a></nav>
+      <ul class="footer__social"><li><a href="#" data-social="linkedin" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2 3.77-2 4.03 0 4.78 2.55 4.78 5.9V21h-4v-5.3c0-1.3-.03-2.9-1.85-2.9-1.85 0-2.13 1.4-2.13 2.8V21h-4z"/></svg></a></li><li><a href="#" data-social="instagram" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg></a></li><li><a href="#" data-social="behance" target="_blank" rel="noopener" aria-label="Behance"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2.5 6h5.2c2 0 3.4 1 3.4 2.7 0 1.1-.6 1.9-1.5 2.3 1.3.3 2 1.3 2 2.6 0 2-1.6 3.1-3.8 3.1H2.5zm2.4 4.3h2.5c.9 0 1.4-.4 1.4-1.1 0-.7-.5-1.1-1.4-1.1H4.9zm0 4.4h2.8c1 0 1.6-.5 1.6-1.3s-.6-1.3-1.6-1.3H4.9zM15 7h5v1.3h-5zm2.6 2.3c2.3 0 3.6 1.6 3.6 4v.6h-5.6c.1 1.2.8 1.9 2 1.9.8 0 1.4-.4 1.6-1h1.9c-.4 1.6-1.8 2.6-3.6 2.6-2.4 0-3.9-1.6-3.9-4.1 0-2.4 1.6-4 4-4zm-1.9 3.2h3.6c-.1-1-.7-1.6-1.7-1.6s-1.7.6-1.9 1.6z"/></svg></a></li></ul>
+      <p class="footer__copy">© 2026 Vishnupriya R. Designed in Figma &amp; hand-coded by me in HTML, CSS &amp; JavaScript</p>
+    </div>
+  </footer>
+
+  <div class="curtain" data-curtain aria-hidden="true"><img src="assets/img/logo.webp" alt="" width="88" height="88" /></div>
+  <div class="cursor" data-cursor-el aria-hidden="true"><span class="cursor__label"></span></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="js/site-config.js?v=20261126r"></script>
+  <script src="js/core.js?v=20261126r"></script>
+  <script src="js/talk.js?v=20261126r"></script>
+  <script src="js/gallery.js?v=20261126r"></script>
+  <script src="js/case.js?v=20261117f"></script>
+</body>
+</html>

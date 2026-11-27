@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Laundry Service App — UX case study · Vishnupriya R</title>
+  <meta name="description" content="Laundry Service App (Laundry Loop): a UX case study for a laundry booking app by Vishnupriya R — from research to final UI." />
+  <link rel="canonical" href="https://vishnupriya1001.github.io/laundry.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Vishnupriya R" />
+  <meta property="og:url" content="https://vishnupriya1001.github.io/laundry.html" />
+  <meta property="og:title" content="Laundry Service App — UX case study · Vishnupriya R" />
+  <meta property="og:description" content="Laundry Service App (Laundry Loop): a UX case study for a laundry booking app by Vishnupriya R — from research to final UI." />
+  <meta property="og:image" content="https://vishnupriya1001.github.io/assets/share/laundry.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Montserrat:wght@500;600;700;800&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/base.css?v=20261126s" />
+  <link rel="stylesheet" href="css/talk.css?v=20261125u" />
+  <link rel="stylesheet" href="css/case.css?v=20261126r" />
+  <link rel="stylesheet" href="css/gallery.css?v=20261125u" />
+  <link rel="icon" href="assets/img/logo.webp" />
+  <script>
+    var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches || /[?&]reduced-motion/.test(location.search);
+    if (reduced) document.documentElement.classList.add("reduced-motion");
+    else {
+      document.documentElement.classList.add("js-motion");
+      try { if (sessionStorage.getItem("pt") === "1") document.documentElement.classList.add("is-arriving"); } catch (e) {}
+      setTimeout(function () { if (!window.__motionStarted) document.documentElement.classList.remove("js-motion", "is-arriving"); }, 4000);
+    }
+  </script>
+</head>
+<body class="page-case">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav nav--split" data-nav>
+    <a class="nav__logo brand" href="index.html" aria-label="Vishnupriya — home">
+      <svg class="brand__mark" viewBox="42.7 0 172.2 182" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <path class="logo__frame" d="M51.0999 8.3999H179.9V137.2H51.0999V8.3999Z" stroke-width="2.8" stroke="#111111"/>
+        <path class="logo__h" d="M59.5 0H42.7V16.8H59.5V0Z" fill="#FF5A1F"/><path class="logo__h" d="M188.3 0H171.5V16.8H188.3V0Z" fill="#FF5A1F"/><path class="logo__h" d="M59.5 128.8H42.7V145.6H59.5V128.8Z" fill="#FF5A1F"/><path class="logo__h" d="M188.3 128.8H171.5V145.6H188.3V128.8Z" fill="#FF5A1F"/>
+        <path class="logo__v" d="M81.8999 42L115.5 106.4L149.1 42" stroke-width="16.8" stroke-miterlimit="12" stroke="#111111"/>
+        <path class="logo__cursor" d="M182.7 137.2V176.4L192.5 166.6L199.5 182L207.9 178.5L200.9 163.1H214.9L182.7 137.2Z" fill="#111111"/>
+      </svg>
+      <span class="brand__text" aria-hidden="true"><span class="brand__inner">
+        <span class="brand__name">Vishnupriya R</span>
+        <span class="brand__role">UI/UX Designer</span>
+      </span></span>
+    </a>
+    <nav class="nav__links" id="nav-links" aria-label="Primary" data-nav-links>
+      <span class="nav__frame" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <a href="index.html#work" aria-current="page">Work</a>
+      <a href="about.html">About</a>
+      <a href="index.html#skills">Skills</a>
+      <a class="nav__sheet-cta" href="#contact" data-talk>Let’s talk<svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 15l6-6M10 9h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </nav>
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="nav-links" data-nav-menu>
+      <span class="nav__menu-bars" aria-hidden="true"><span></span><span></span></span>
+      <span class="sr-only">Menu</span>
+    </button>
+    <a class="btn btn--amber nav__cta" href="#contact" data-talk>
+      Let’s talk
+      <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 15l6-6M10 9h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </header>
+
+  <main id="main" class="cs">
+    <!-- ================= HERO ================= -->
+    <section class="cs-hero" aria-labelledby="cs-title">
+      <div class="cs-hero__text">
+        <p class="cs-pill" data-reveal>UI/UX · Course completion project</p>
+        <h1 class="cs-hero__title" id="cs-title" data-reveal>Laundry Service App <span>Less coordination.<br />More clarity.</span></h1>
+        <p class="cs-hero__lead" data-reveal><b>Laundry Loop</b> is a laundry booking app for hostel, PG and flat residents, designed to make the everyday process easier to discover, book, schedule, pay for and track.</p>
+        <ul class="cs-chips" data-reveal>
+          <li><span>Role ·</span> UI/UX Designer</li><li>Course Project</li><li>Mobile App</li><li>Figma</li>
+        </ul>
+        <div class="cs-hero__actions" data-reveal>
+          <a class="btn btn--amber" href="#final" data-gallery-open="laundry">View all screens</a>
+          <a class="cs-link" href="#story">Read the story</a>
+        </div>
+      </div>
+      <div class="cs-hero__visual" data-reveal>
+        <img src="assets/laundry/hero.webp" width="1150" height="960" alt="Laundry Loop home screen shown on two phones" fetchpriority="high" />
+      </div>
+    </section>
+
+    <!-- chapter links, like the Figma header -->
+    <nav class="cs-toc" aria-label="Case study chapters">
+      <a href="#story">Story</a><a href="#process">Process</a><a href="#final">Final UI</a><a href="#learnings">Learnings</a>
+    </nav>
+
+    <!-- ================= AT A GLANCE: the case study in three lines ================= -->
+    <section class="cs-tldr" aria-label="Case study at a glance" data-reveal>
+      <p class="cs-tldr__label">At a glance</p>
+      <dl class="cs-tldr__grid">
+        <div class="cs-tldr__item"><dt>Problem</dt><dd>For hostel, PG and flat residents, the hard part of laundry is everything around it: finding a service, knowing the price and knowing when clothes come back.</dd></div>
+        <div class="cs-tldr__item"><dt>What I did</dt><dd>I talked to friends who use laundry services, mapped the user journey and service flow, then designed 20 screens in Figma, from onboarding to order tracking.</dd></div>
+        <div class="cs-tldr__item"><dt>Outcome</dt><dd>A booking flow that shows prices before checkout, lets users pick separate pickup and delivery slots, and tracks every order in five clear steps.</dd></div>
+      </dl>
+    </section>
+
+    <!-- ================= STORY ================= -->
+    <div id="story">
+      <section class="cs-sec cs-split">
+        <div>
+          <h2 class="cs-eyebrow" data-reveal><span>01</span><span class="cs-eyebrow__rule" aria-hidden="true"></span><span>Why this project</span></h2>
+          <h3 class="cs-title" data-reveal>It started with a course brief.</h3>
+          <p class="cs-body" data-reveal>For my UI/UX course completion project, I wanted to work on an everyday problem that people actually deal with. Laundry felt simple on the surface, but the experience around it involved several small decisions and follow-ups — especially for people living in hostels, PGs and shared flats, who rely on outside laundry services.</p>
+        </div>
+        <img class="cs-split__img" data-reveal src="assets/laundry/brief.webp" width="800" height="660" alt="Illustration of people doing laundry" loading="lazy" />
+      </section>
+
+      <section class="cs-sec">
+        <h2 class="cs-eyebrow" data-reveal><span>02</span><span class="cs-eyebrow__rule" aria-hidden="true"></span><span>Before I designed</span></h2>
+        <h3 class="cs-title cs-title--wide" data-reveal>I didn’t want to solve a problem I hadn’t understood.</h3>
+        <p class="cs-body cs-body--wide" data-reveal>Before opening Figma, I first thought about what kind of problem I wanted to work on. After choosing laundry, I spoke with friends who had experienced similar difficulties with laundry services. Those conversations helped me understand what needed to be represented in the product.</p>
+      </section>
+
+      <blockquote class="cs-quote" data-reveal>
+        <p>“Laundry isn’t just about washing clothes. It’s about <em>everything around it</em>.”</p>
+      </blockquote>
+
+      <section class="cs-sec">
+        <h2 class="cs-eyebrow" data-reveal><span>03</span><span class="cs-eyebrow__rule" aria-hidden="true"></span><span>Listening to people</span></h2>
+        <h3 class="cs-title" data-reveal>The problem wasn’t just laundry.</h3>
+        <p class="cs-body cs-body--wide" data-reveal>The frustrating part was everything around the washing itself — knowing where to go, what it costs, when pickup happens, what stage the order is in, and when the clothes will return.</p>
+        <p class="cs-caption" data-reveal>What those conversations pointed to</p>
+        <ul class="cs-needs">
+          <li data-reveal><h4>Finding a service</h4><p>Users need a clear starting point instead of searching and comparing manually.</p></li>
+          <li data-reveal><h4>Knowing the cost</h4><p>Pricing needs to be visible before users commit to an order.</p></li>
+          <li data-reveal><h4>Knowing what happens next</h4><p>Pickup, processing and return should feel like one connected process.</p></li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- ================= PROCESS ================= -->
+    <div id="process">
+      <section class="cs-sec">
+        <h2 class="cs-eyebrow" data-reveal><span>04</span><span class="cs-eyebrow__rule" aria-hidden="true"></span><span>Design direction</span></h2>
+        <h3 class="cs-title" data-reveal>Three <em>things</em> guided the experience.</h3>
+        <p class="cs-hmw" data-reveal>How might I make the entire laundry-service journey easier to understand, schedule and keep track of?</p>
+        <ol class="cs-goals">
+          <li data-reveal><span>01</span><h4>Clarity</h4><p>Services, pricing and order information should be easy to understand.</p></li>
+          <li data-reveal><span>02</span><h4>Control</h4><p>Users should be able to choose pickup and delivery schedules around their routine.</p></li>
+          <li data-reveal><span>03</span><h4>Confidence</h4><p>Users should know what is happening with their order after it is placed.</p></li>
+        </ol>
+        <p class="cs-caption" data-reveal>From needs to experience — mapped the journey before designing individual screens.</p>
+        <figure class="cs-figure cs-figure--plain" data-reveal>
+          <img src="assets/laundry/journey.webp" width="2440" height="450" alt="Journey: Discover, Choose, Build, Schedule, Confirm, Follow" loading="lazy" />
+        </figure>
+      </section>
+
+      <section class="cs-sec cs-flow">
+        <div>
+          <h2 class="cs-eyebrow" data-reveal><span>05</span><span class="cs-eyebrow__rule" aria-hidden="true"></span><span>User flow</span></h2>
+          <h3 class="cs-title" data-reveal>One journey, not disconnected screens.</h3>
+        </div>
+        <figure class="cs-figure cs-figure--plain" data-reveal>
+          <img src="assets/laundry/flow.webp" width="1860" height="1180" alt="User flow: Onboarding, Login or Signup, Home, then Cart to Order details, Settings, Service, Orders and Notification" loading="lazy" />
+        </figure>
+      </section>
+
+      <section class="cs-band">
+        <div class="cs-band__inner">
+          <h2 class="cs-eyebrow cs-eyebrow--light" data-reveal><span>06</span><span class="cs-eyebrow__rule" aria-hidden="true"></span><span>Wireframes</span></h2>
+          <h3 class="cs-title" data-reveal>Before making it beautiful, I made it functional.</h3>
+          <p class="cs-body cs-body--wide" data-reveal>I worked through the structure and sequence before focusing on visual styling. The wireframes helped me work through information hierarchy, navigation, content placement, primary actions and the complete booking flow.</p>
+          <figure class="cs-figure cs-figure--scroll" data-reveal data-lenis-prevent>
+            <img src="assets/laundry/wireframes.webp" width="2100" height="1040" alt="Four low-fidelity wireframes of the home screen" loading="lazy" />
+          </figure>
+          <div class="cs-compare">
+            <p class="cs-caption cs-caption--light" data-reveal>From wireframe to final — the home screen</p>
+            <div class="cs-compare__row">
+              <figure data-reveal><span class="iphone"><span class="iphone__body"><img src="assets/laundry/wireframe-home.webp" width="440" height="956" alt="Home screen wireframe" loading="lazy" /><i class="iphone__island" aria-hidden="true"></i></span></span><figcaption>Wireframe</figcaption></figure>
+              <span class="cs-compare__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <figure data-reveal><span class="iphone"><span class="iphone__body"><img src="assets/laundry/screens/dashboard.webp?v=2" width="440" height="956" alt="Final home screen" loading="lazy" /><i class="iphone__island" aria-hidden="true"></i></span></span><figcaption>Final UI</figcaption></figure>
+            </div>
+            <p class="cs-compare__note" data-reveal>The layout stayed the same — location, greeting, search, categories and nearby laundries — so the visual layer could focus on colour, imagery and hierarchy.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="cs-sec">
+        <h2 class="cs-eyebrow" data-reveal><span>07</span><span class="cs-eyebrow__rule" aria-hidden="true"></span><span>Visual direction</span></h2>
+        <h3 class="cs-title cs-title--wide" data-reveal>A clean visual language for a service people need to trust.</h3>
+        <p class="cs-body cs-body--wide" data-reveal>I used a light blue and white visual direction to create a fresh, approachable interface. Rounded cards, clear hierarchy and consistent action patterns keep the experience simple.</p>
+        <div class="cs-style">
+          <div class="cs-type" data-reveal>
+            <p class="cs-mini">Typography</p>
+            <p class="cs-type__name">Noto Sans Georgian</p>
+            <p class="cs-type__sample">Aa 123</p>
+            <ul class="cs-type__weights"><li style="font-weight:400">Regular</li><li style="font-weight:500">Medium</li><li style="font-weight:600">Semi bold</li><li style="font-weight:700">Bold</li></ul>
+          </div>
+          <div class="cs-palette" data-reveal>
+            <p class="cs-mini">Color palette</p>
+            <ul>
+              <li><i style="background:#253557"></i><b>#253557</b>Cloud Burst</li>
+              <li><i style="background:#1A64A0"></i><b>#1A64A0</b>Matise</li>
+              <li><i style="background:#C9E9FC"></i><b>#C9E9FC</b>French Pass</li>
+              <li><i style="background:#3E7DAF"></i><b>#3E7DAF</b>Steel Blue</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= FINAL UI ================= -->
+    <section class="cs-sec" id="final">
+      <h2 class="cs-eyebrow" data-reveal><span>08</span><span class="cs-eyebrow__rule" aria-hidden="true"></span><span>Final UI</span></h2>
+      <h3 class="cs-title cs-title--wide" data-reveal>Turning the journey into a visual experience.</h3>
+      <p class="cs-body cs-body--wide" data-reveal>The final UI brings the complete flow together: onboarding, account creation, service discovery, provider details, item selection, address, scheduling, payment, confirmation, notifications and order history.</p>
+      <figure class="cs-figure cs-figure--plain" data-reveal>
+        <img src="assets/laundry/final.webp" width="2460" height="1660" alt="Home and login screens, annotated" loading="lazy" />
+      </figure>
+      <div class="cs-proof">
+        <p class="cs-caption" data-reveal>Where the three goals show up in the UI</p>
+        <ol class="cs-proof__list">
+          <li class="cs-proof__item" data-reveal>
+            <span class="iphone"><span class="iphone__body"><img src="assets/laundry/screens/cart.webp?v=2" width="440" height="956" alt="Cart screen with the bill summary" loading="lazy" /><i class="iphone__island" aria-hidden="true"></i></span></span>
+            <div class="cs-proof__text">
+              <span class="cs-proof__tag">01 · Clarity</span>
+              <h4>Know the cost before you commit</h4>
+              <p>The cart groups items by laundry and shows each price, the GST and the amount to pay before checkout.</p>
+            </div>
+          </li>
+          <li class="cs-proof__item" data-reveal>
+            <span class="iphone"><span class="iphone__body"><img src="assets/laundry/screens/schedule.webp?v=2" width="440" height="956" alt="Schedule pickup and delivery slot screen" loading="lazy" /><i class="iphone__island" aria-hidden="true"></i></span></span>
+            <div class="cs-proof__text">
+              <span class="cs-proof__tag">02 · Control</span>
+              <h4>Pickup and delivery around your routine</h4>
+              <p>Separate calendars and time slots for pickup and delivery, so the user picks both.</p>
+            </div>
+          </li>
+          <li class="cs-proof__item" data-reveal>
+            <span class="iphone"><span class="iphone__body"><img src="assets/laundry/screens/order-details.webp?v=2" width="440" height="956" alt="Order details screen with the order tracker" loading="lazy" /><i class="iphone__island" aria-hidden="true"></i></span></span>
+            <div class="cs-proof__text">
+              <span class="cs-proof__tag">03 · Confidence</span>
+              <h4>Always know what happens next</h4>
+              <p>A five-step tracker — Ordered, Pickup, Processing, Shipped, Delivery — shows where the order is after it is placed.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <p class="cs-caption" data-reveal>The complete booking journey</p>
+      <figure class="cs-figure cs-figure--plain cs-figure--scroll" data-reveal data-lenis-prevent>
+        <img src="assets/laundry/booking.webp" width="2470" height="2240" alt="The booking journey from provider details to order confirmation" loading="lazy" />
+      </figure>
+      <ul class="cs-stats">
+        <li data-reveal><b>20</b><span>app screens designed in Figma</span></li>
+        <li data-reveal><b>6</b><span>stages in the user journey</span></li>
+        <li data-reveal><b>4</b><span>steps to check out: address, schedule, payment, summary</span></li>
+        <li data-reveal><b>5</b><span>stages in the order tracker</span></li>
+      </ul>
+      <p class="cs-center" data-reveal><a class="btn btn--amber" href="#final" data-gallery-open="laundry">Explore all screens</a></p>
+    </section>
+
+    <!-- ================= LEARNINGS ================= -->
+    <section class="cs-sec" id="learnings">
+      <h2 class="cs-eyebrow" data-reveal><span>09</span><span class="cs-eyebrow__rule" aria-hidden="true"></span><span>What I learned</span></h2>
+      <h3 class="cs-title" data-reveal>My first project changed how I look at a UI.</h3>
+      <p class="cs-body cs-body--wide" data-reveal>When I started, I was mainly focused on creating screens. As I worked through the project, I started thinking more about what happens before, during and after each screen.</p>
+      <p class="cs-body cs-body--wide" data-reveal>The biggest lesson was moving from thinking about individual screens to thinking about the experience connecting them.</p>
+      <div class="cs-next" data-reveal>
+        <p class="cs-mini">What I’d do next</p>
+        <ol>
+          <li><b>Test the booking flow</b> with people who use laundry services, and watch where they hesitate between choosing items and paying.</li>
+          <li><b>Improve readability</b> by increasing the size of prices, addresses and tracker labels.</li>
+          <li><b>Unify the visual style</b> so the welcome screen’s photo matches the 3D illustrations used across the rest of the app.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="cs-end">
+      <p class="cs-mini" data-reveal>End of the case study</p>
+      <p class="cs-end__line" data-reveal>UX isn’t just about designing screens. It’s about making the journey make sense.</p>
+      <img data-reveal src="assets/laundry/thanks.webp" width="960" height="600" alt="Folded clothes in a basket next to a delivery van" loading="lazy" />
+
+    
+      <div class="signoff" data-signoff>
+        <div class="signoff__stage" data-so-stage>
+          <div class="signoff__frame" data-so-frame>
+            <span class="signoff__outline" aria-hidden="true"></span>
+            <span class="signoff__handle signoff__handle--tl" aria-hidden="true"></span><span class="signoff__handle signoff__handle--tr" aria-hidden="true"></span>
+            <span class="signoff__handle signoff__handle--bl" aria-hidden="true"></span><span class="signoff__handle signoff__handle--br" aria-hidden="true"></span>
+            <p class="signoff__line">From laundry chaos to one calm, clear loop.</p>
+          </div>
+          <p class="signoff__sig">Every screen starts with one question — <em>how will this feel for them?</em><span>— Vishnupriya</span></p>
+          <svg class="signoff__wire" data-so-wire aria-hidden="true"><defs><mask id="so-wire-mask" maskUnits="userSpaceOnUse"><path data-so-wire-mask fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/></mask></defs><path data-so-wire-path mask="url(#so-wire-mask)" fill="none"/><path data-so-wire-head fill="none"/></svg>
+          <p class="signoff__eyebrow">Up next</p>
+          <div class="signoff__actions">
+            <a class="btn btn--amber signoff__next" href="period.html" data-so-next>Open the next story <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="signoff__talk" href="#contact" data-talk>Let’s design something together</a>
+          </div>
+          <button class="cbuddy" type="button" data-so-buddy aria-label="Say hi to the cursor buddy">
+            <svg class="cbuddy__svg" viewBox="0 0 56 76" aria-hidden="true">
+              <path class="cbuddy__shadow" d="M10 72 h30" stroke="#000" stroke-width="5" stroke-linecap="round" opacity=".08"/>
+              <path class="cbuddy__body" d="M6 4 L6 60 L19 48 L29 70 L40 65 L30 44 L48 44 Z" fill="#ff5a1f" stroke="#231a14" stroke-width="3" stroke-linejoin="round"/>
+              <ellipse cx="12" cy="40" rx="3.6" ry="2.2" fill="#ffb199" opacity=".9"/><ellipse cx="29" cy="40" rx="3.6" ry="2.2" fill="#ffb199" opacity=".9"/>
+              <g class="cbuddy__eyes"><circle cx="14" cy="32" r="4.4" fill="#fff"/><circle cx="26" cy="32" r="4.4" fill="#fff"/>
+                <g class="cbuddy__pupils" data-so-pupils><circle cx="14.6" cy="32.4" r="2.2" fill="#231a14"/><circle cx="26.6" cy="32.4" r="2.2" fill="#231a14"/></g></g>
+              <path d="M17 39 q3 3 6 0" fill="none" stroke="#231a14" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span class="cbuddy__tag" data-so-tag>Vishnupriya</span>
+            <span class="cbuddy__confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= OTHER CASE STUDIES ================= -->
+    <section class="cs-more" aria-labelledby="more-title">
+      <h2 class="cs-more__title" id="more-title" data-reveal>Two more stories to explore</h2>
+      <div class="cs-more__grid">
+        <a class="cs-card" href="period.html" data-reveal>
+          <img src="assets/work/period.webp" width="1000" height="667" alt="Period wellness app on a phone standing on a rock" loading="lazy" />
+          <span class="cs-card__meta">UX case study</span>
+          <span class="cs-card__title">Period Wellness App</span>
+        </a>
+        <a class="cs-card" href="ecommerce.html" data-reveal>
+          <img src="assets/work/ecommerce.webp" width="1000" height="667" alt="E-commerce website on a tablet" loading="lazy" />
+          <span class="cs-card__meta">UX case study</span>
+          <span class="cs-card__title">E-commerce Website</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer" id="contact">
+    <span class="footer__glow" aria-hidden="true"></span>
+    <div class="footer__top">
+      <div class="footer__intro">
+        <p class="footer__eyebrow">Get in touch</p>
+        <h2 class="footer__title">Let’s work <em>together</em></h2>
+        <p class="footer__sub">Have a project in mind, a job opportunity, or just want to say hi? I’d love to hear from you!</p>
+      </div>
+      <div class="footer__actions">
+        <button class="footer__mail" type="button" data-copy="imvishnupriyar@gmail.com" data-cursor="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 6.5 12 13l8.5-6.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span data-copy-label>imvishnupriyar@gmail.com</span></button>
+        <a class="btn footer__resume" href="resume.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 3.5v4h4M9.5 12h6M9.5 15.5h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>View resume</a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <nav class="footer__links" aria-label="Footer"><a href="index.html#work">Work</a><a href="about.html">About</a><a href="index.html#skills">Skills</a><a href="resume.html">Resume</a></nav>
+      <ul class="footer__social"><li><a href="#" data-social="linkedin" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2 3.77-2 4.03 0 4.78 2.55 4.78 5.9V21h-4v-5.3c0-1.3-.03-2.9-1.85-2.9-1.85 0-2.13 1.4-2.13 2.8V21h-4z"/></svg></a></li><li><a href="#" data-social="instagram" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg></a></li><li><a href="#" data-social="behance" target="_blank" rel="noopener" aria-label="Behance"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2.5 6h5.2c2 0 3.4 1 3.4 2.7 0 1.1-.6 1.9-1.5 2.3 1.3.3 2 1.3 2 2.6 0 2-1.6 3.1-3.8 3.1H2.5zm2.4 4.3h2.5c.9 0 1.4-.4 1.4-1.1 0-.7-.5-1.1-1.4-1.1H4.9zm0 4.4h2.8c1 0 1.6-.5 1.6-1.3s-.6-1.3-1.6-1.3H4.9zM15 7h5v1.3h-5zm2.6 2.3c2.3 0 3.6 1.6 3.6 4v.6h-5.6c.1 1.2.8 1.9 2 1.9.8 0 1.4-.4 1.6-1h1.9c-.4 1.6-1.8 2.6-3.6 2.6-2.4 0-3.9-1.6-3.9-4.1 0-2.4 1.6-4 4-4zm-1.9 3.2h3.6c-.1-1-.7-1.6-1.7-1.6s-1.7.6-1.9 1.6z"/></svg></a></li></ul>
+      <p class="footer__copy">© 2026 Vishnupriya R. Designed in Figma &amp; hand-coded by me in HTML, CSS &amp; JavaScript</p>
+    </div>
+  </footer>
+
+  <div class="curtain" data-curtain aria-hidden="true"><img src="assets/img/logo.webp" alt="" width="88" height="88" /></div>
+  <div class="cursor" data-cursor-el aria-hidden="true"><span class="cursor__label"></span></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="js/site-config.js?v=20261126r"></script>
+  <script src="js/core.js?v=20261126r"></script>
+  <script src="js/talk.js?v=20261126r"></script>
+  <script src="js/gallery.js?v=20261126r"></script>
+  <script src="js/case.js?v=20261117f"></script>
+</body>
+</html>

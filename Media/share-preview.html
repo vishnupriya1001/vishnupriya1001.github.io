@@ -1,0 +1,79 @@
+<!doctype html>
+<!-- Preview only: how the portfolio's links will look when shared. Not linked from the site. -->
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Link preview check</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" />
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #eef0f3; font: 14px/1.45 Poppins, system-ui, sans-serif; color: #1d2129; padding: 28px 16px 60px; }
+  .wrap { max-width: 1060px; margin: 0 auto; }
+  h1 { font-size: 22px; margin-bottom: 4px; } .lead { color: #5b6270; margin-bottom: 26px; }
+  h2 { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #e2672b; margin: 34px 0 12px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+  /* browser tabs */
+  .tabs { display: flex; gap: 4px; background: #dfe3e8; padding: 8px 8px 0; border-radius: 12px 12px 0 0; overflow-x: auto; }
+  .tab { flex: 0 0 auto; display: flex; align-items: center; gap: 8px; max-width: 290px; padding: 9px 14px; border-radius: 10px 10px 0 0; background: #f4f6f8; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tab img { width: 16px; height: 16px; border-radius: 3px; }
+  .tab.is-now { background: #fff; }
+  .bar { background: #fff; padding: 10px 14px; border-radius: 0 0 12px 12px; color: #5b6270; font-size: 12.5px; }
+  .cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .cmp > div { min-width: 0; }
+  .tab { min-width: 0; flex-shrink: 1; }
+  .cmp p { font-size: 12px; color: #5b6270; margin-bottom: 6px; font-weight: 600; }
+  /* social post card */
+  .post { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+  .post__head { display: flex; gap: 10px; align-items: center; padding: 12px 14px; }
+  .post__head i { width: 36px; height: 36px; border-radius: 50%; background: #c9cfd8; }
+  .post__head b { display: block; font-size: 13px; } .post__head small { color: #6b7280; font-size: 11.5px; }
+  .post__text { padding: 0 14px 10px; font-size: 13px; }
+  .post img { display: block; width: 100%; aspect-ratio: 1200/630; object-fit: cover; }
+  .post__meta { padding: 10px 14px 14px; background: #f3f4f6; }
+  .post__meta b { display: block; font-size: 14px; } .post__meta small { color: #6b7280; font-size: 12px; }
+  /* chat bubble */
+  .chat { background: #e8ddd0; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+  .bubble { align-self: flex-end; max-width: 330px; background: #dcf3d0; border-radius: 10px 2px 10px 10px; padding: 4px; box-shadow: 0 1px 1px rgba(0,0,0,.1); }
+  .bubble .card { background: rgba(0,0,0,.05); border-radius: 7px; overflow: hidden; }
+  .bubble img { display: block; width: 100%; aspect-ratio: 1200/630; object-fit: cover; }
+  .bubble .card div { padding: 7px 9px; } .bubble b { display: block; font-size: 13px; } .bubble small { display: block; font-size: 11.5px; color: #4b5563; } .bubble em { font-style: normal; font-size: 11px; color: #6b7280; }
+  .bubble p { padding: 6px 6px 2px; font-size: 13px; color: #0b6bcb; word-break: break-all; }
+  .bare { align-self: flex-end; background: #dcf3d0; border-radius: 10px 2px 10px 10px; padding: 8px 10px; font-size: 13px; color: #0b6bcb; }
+  /* search result */
+  .serp { background: #fff; border-radius: 12px; padding: 18px 20px; }
+  .serp small { color: #4d5156; font-size: 12px; display: block; } .serp a { color: #1a0dab; font-size: 18px; text-decoration: none; display: block; margin: 3px 0; } .serp p { color: #4d5156; font-size: 13.5px; }
+  .note { margin-top: 30px; background: #fff7ec; border: 1px solid #f8d6a2; border-radius: 12px; padding: 14px 16px; font-size: 13px; color: #5b4a2e; }
+  @media (max-width: 640px) { .cmp { grid-template-columns: 1fr; } }
+</style></head>
+<body><div class="wrap">
+  <h1>Link preview check</h1>
+  <p class="lead">A mock-up of how your portfolio links will appear when shared or searched, before and after this change. Generic layouts, not any specific app.</p>
+
+  <h2>1 · Browser tabs</h2>
+  <div class="cmp">
+    <div><p>Now</p><div class="tabs"><span class="tab is-now"><img src="../assets/img/logo.webp" alt="">Vishnupriya — UI/UX Designer &amp; Front-End Developer</span><span class="tab"><img src="../assets/img/logo.webp" alt="">About — Vishnupriya</span></div><div class="bar">Name and role differ between tabs</div></div>
+    <div><p>Proposed</p><div class="tabs"><span class="tab is-now"><img src="../assets/img/logo.webp" alt="">Vishnupriya R — UI/UX Designer | Portfolio</span><span class="tab"><img src="../assets/img/logo.webp" alt="">About — Vishnupriya R</span></div><div class="bar">Same name and role everywhere</div></div>
+  </div>
+
+  <h2>2 · Shared in a chat</h2>
+  <div class="cmp">
+    <div><p>Now</p><div class="chat"><span class="bare">yourdomain.com</span><span class="bare">yourdomain.com/period.html</span></div></div>
+    <div><p>Proposed</p><div class="chat">
+      <div class="bubble"><div class="card"><img src="../assets/share/home.jpg" alt=""><div><b>Vishnupriya R — UI/UX Designer | Portfolio</b><small>Portfolio of Vishnupriya R, a UI/UX designer who turns ideas into simple, thoughtful digital experiences…</small><em>yourdomain.com</em></div></div><p>yourdomain.com</p></div>
+      <div class="bubble"><div class="card"><img src="../assets/share/period.jpg" alt=""><div><b>Period Wellness App — UX case study · Vishnupriya R</b><small>A self-initiated UX case study — a wellness companion that adapts care to every phase…</small><em>yourdomain.com</em></div></div><p>yourdomain.com/period.html</p></div>
+    </div></div>
+  </div>
+
+  <h2>3 · Shared in a social post (each page gets its own card)</h2>
+  <div class="grid">
+    <div class="post"><div class="post__head"><i></i><div><b>A recruiter</b><small>Sharing with the hiring team</small></div></div><p class="post__text">Have a look at this portfolio 👇</p><img src="../assets/share/home.jpg" alt=""><div class="post__meta"><b>Vishnupriya R — UI/UX Designer | Portfolio</b><small>yourdomain.com</small></div></div>
+    <div class="post"><div class="post__head"><i></i><div><b>A recruiter</b><small>Sharing with the hiring team</small></div></div><p class="post__text">Strong case study on this one</p><img src="../assets/share/laundry.jpg" alt=""><div class="post__meta"><b>Laundry Loop — UX case study · Vishnupriya R</b><small>yourdomain.com</small></div></div>
+    <div class="post"><div class="post__head"><i></i><div><b>A recruiter</b><small>Sharing with the hiring team</small></div></div><p class="post__text">Real client redesign</p><img src="../assets/share/ecommerce.jpg" alt=""><div class="post__meta"><b>weaveskart.com redesign — UX case study · Vishnupriya R</b><small>yourdomain.com</small></div></div>
+  </div>
+
+  <h2>4 · Search result</h2>
+  <div class="cmp">
+    <div><p>Now</p><div class="serp"><small>yourdomain.com</small><a>Vishnupriya — UI/UX Designer &amp; Front-End Developer</a><p>Portfolio of Vishnupriya, UI/UX Designer and Front-End Developer.</p></div></div>
+    <div><p>Proposed</p><div class="serp"><small>yourdomain.com</small><a>Vishnupriya R — UI/UX Designer | Portfolio</a><p>Portfolio of Vishnupriya R, a UI/UX designer who turns ideas into simple, thoughtful digital experiences, and builds with HTML, CSS and JavaScript.</p></div></div>
+  </div>
+
+  <p class="note">"yourdomain.com" stands in for your real address. The images only show up in real shares once the site is live and the domain is filled in.</p>
+</div></body></html>

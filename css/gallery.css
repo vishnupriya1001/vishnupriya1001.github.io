@@ -1,0 +1,151 @@
+/* =========================================================
+   Screen gallery overlay (Laundry Loop Figma screens)
+   ========================================================= */
+.gal-lock, .gal-lock body { overflow: hidden; }
+.gal {
+  position: fixed; inset: 0; z-index: 200; display: flex; flex-direction: column;
+  background: var(--cream); visibility: hidden; opacity: 0; transform: translateY(24px);
+  transition: opacity .35s var(--ease-out), transform .45s var(--ease-out), visibility 0s .45s;
+}
+.gal.is-open { visibility: visible; opacity: 1; transform: none; transition: opacity .35s var(--ease-out), transform .45s var(--ease-out); }
+
+.gal__bar { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: clamp(18px, 1rem + 1.4vw, 32px) var(--gutter) 0; }
+.gal__eyebrow { display: flex; align-items: center; gap: 12px; font: 600 12px/1 var(--f-body); letter-spacing: .18em; text-transform: uppercase; color: var(--orange-text); }
+.gal__eyebrow::before { content: ""; width: 32px; height: 1.5px; background: currentColor; }
+.gal__title { margin-top: 10px; font: 700 clamp(1.4rem, 1rem + 1.4vw, 2.2rem)/1.1 var(--f-display); letter-spacing: -.02em; }
+.gal__bar { align-items: center; }
+.gal__heading { margin-right: auto; }
+.gal__story { flex: none; font: 600 14px/1 var(--f-body); padding: .95em 1.3em; border-radius: 999px; background: var(--ink); color: #fff; transition: background-color .25s, color .25s; }
+.gal__story:hover { background: var(--amber); color: var(--ink); }
+.gal__close { flex: none; width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid var(--ink); background: none; color: var(--ink); display: grid; place-items: center; cursor: pointer; transition: background-color .3s, border-color .3s; }
+.gal__close svg { width: 20px; height: 20px; }
+.gal__close:hover { background: var(--amber); border-color: var(--amber); }
+
+.gal__chips { display: flex; gap: 8px; padding: 18px var(--gutter) 14px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid rgba(10, 10, 10, .08); }
+.gal__chips button { flex: none; display: inline-flex; align-items: center; gap: 8px; font: 500 14px/1 var(--f-body); padding: .65em 1.1em; border-radius: 999px; border: 1px solid rgba(10, 10, 10, .14); background: var(--paper); color: var(--ink); cursor: pointer; transition: border-color .25s, background-color .25s; }
+.gal__chips button span { font-size: 12px; color: var(--ink-soft); }
+.gal__chips button:hover { border-color: #ff5a1f; }
+
+.gal__scroll { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 8px var(--gutter) 64px; }
+.gal__group { padding-top: 28px; }
+.gal__stage { display: flex; align-items: baseline; gap: 12px; font: 600 clamp(1.05rem, .95rem + .4vw, 1.3rem)/1.2 var(--f-display); margin-bottom: 18px; }
+.gal__stage span { font: 600 13px/1 var(--f-body); color: var(--orange-text); letter-spacing: .08em; }
+.gal__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(clamp(150px, 9rem + 4vw, 210px), 1fr)); gap: clamp(28px, 1.2rem + 1.6vw, 44px) clamp(20px, 1rem + 1.6vw, 40px); padding: 6px 4px 0; }
+.gal__item { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; text-align: left; color: inherit; font: inherit; }
+/* iPhone mockup — every screen sits inside the same device frame.
+   Sizes use cqw so the bezel, corners and Dynamic Island scale with the phone. */
+.iphone { display: block; width: 100%; container-type: inline-size; }
+.iphone__body {
+  position: relative; display: block; padding: 3.6cqw;
+  border-radius: 15cqw; background: #0e0e10;
+  box-shadow:
+    0 0 0 .7cqw #3c3c40,            /* titanium rim */
+    0 0 0 1.1cqw #19191b,
+    0 2px 0 1.1cqw rgba(255,255,255,.04),
+    0 28px 44px -24px rgba(31, 60, 100, .55);
+}
+.iphone__body::before, .iphone__body::after {   /* side buttons */
+  content: ""; position: absolute; width: 1.1cqw; border-radius: 1cqw; background: #2c2c30;
+}
+.iphone__body::before { left: -2cqw; top: 21%; height: 9%; box-shadow: 0 -12cqw 0 #2c2c30; }
+.iphone__body::after { right: -2cqw; top: 26%; height: 14%; }
+.iphone__body img {
+  display: block; width: 100%; height: auto; aspect-ratio: 440 / 956; object-fit: cover; object-position: center top;
+  border-radius: 11.5cqw; background: #fff;
+}
+/* screens taller than the phone scroll inside it */
+.iphone__screen { display: block; aspect-ratio: 440 / 956; overflow-y: auto; overscroll-behavior: contain; border-radius: 11.5cqw; background: #fff; scrollbar-width: none; }
+.iphone__screen::-webkit-scrollbar { display: none; }
+.iphone__screen img { aspect-ratio: auto !important; height: auto !important; border-radius: 0 !important; }
+.iphone__island {
+  position: absolute; left: 50%; top: 6cqw; width: 29cqw; height: 8.4cqw; transform: translateX(-50%);
+  border-radius: 999px; background: #050506;
+}
+.gal__item .iphone { transition: transform .45s var(--ease-out); }
+.gal__item:hover .iphone, .gal__item:focus-visible .iphone { transform: translateY(-6px); }
+.gal__item:hover .gal__name, .gal__item:focus-visible .gal__name { color: var(--orange-text); }
+.gal__item:focus-visible { outline: none; }
+.gal__item:focus-visible .iphone__body { box-shadow: 0 0 0 .7cqw #3c3c40, 0 0 0 1.1cqw #19191b, 0 0 0 2cqw #ff5a1f; }
+.gal__name { display: flex; gap: 8px; margin-top: 16px; transition: color .25s; font-size: 13.5px; font-weight: 500; }
+.gal__name b { font-weight: 600; color: var(--orange-text); font-variant-numeric: tabular-nums; }
+
+/* single-screen viewer */
+.gal__viewer { position: absolute; inset: 0; z-index: 2; display: grid; grid-template-columns: auto minmax(0, auto) auto; align-items: center; justify-content: center; gap: clamp(12px, 1rem + 3vw, 72px); padding: 24px var(--gutter) 84px; background: var(--cream); touch-action: pan-y; }
+.gal__viewer[hidden] { display: none; }
+.gal__stage-shot { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; max-height: 100%; }
+.gal__stage-shot .iphone { width: min(calc(66vh * .47), 380px, 78vw); animation: gal-in .4s var(--ease-out); }
+@keyframes gal-in { from { opacity: 0; transform: scale(.97); } }
+.gal__stage-shot figcaption { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+.gal__stage-shot figcaption span { font: 500 12px/1 var(--f-body); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
+.gal__stage-shot figcaption strong { font: 600 18px/1.2 var(--f-display); }
+.gal__stage-shot figcaption em { max-width: 30em; font-style: normal; font-size: 14.5px; line-height: 1.5; color: var(--ink-soft); }
+.gal__scrollhint { font-size: 12.5px; color: var(--orange-text); }
+.gal__next { margin-top: 6px; font: 500 13px/1 var(--f-body); color: var(--ink-soft); background: none; border: 0; border-bottom: 1.5px solid rgba(10,10,10,.2); padding: 4px 0; cursor: pointer; transition: color .25s, border-color .25s; }
+.gal__next b { font-weight: 600; color: var(--ink); }
+.gal__next:hover { color: var(--ink); border-color: #ff5a1f; }
+.gal__arrow { width: 54px; height: 54px; border-radius: 50%; border: 1.5px solid var(--ink); background: var(--paper); color: var(--ink); display: grid; place-items: center; cursor: pointer; transition: background-color .3s, border-color .3s; }
+.gal__arrow svg { width: 20px; height: 20px; }
+.gal__arrow:hover { background: var(--amber); border-color: var(--amber); }
+.gal__back { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); font: 600 14px/1 var(--f-body); padding: .9em 1.5em; border-radius: 999px; border: 0; background: var(--ink); color: #fff; cursor: pointer; }
+
+@media (max-width: 720px) {
+  .gal__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; padding: 6px 6px 0; }
+  .gal__viewer { grid-template-columns: 1fr; padding: 16px 16px 140px; }
+  .gal__stage-shot .iphone { width: min(calc(52vh * .47), 64vw); }
+  .gal__story { display: none; }
+  .gal__stage-shot figcaption em { font-size: 13.5px; padding: 0 8px; }
+  .gal__arrow { position: absolute; bottom: 76px; width: 48px; height: 48px; }
+  .gal__arrow--prev { left: calc(50% - 64px); }
+  .gal__arrow--next { left: calc(50% + 16px); }
+  .gal__back { bottom: 18px; }
+}
+.reduced-motion .gal, .reduced-motion .gal__stage-shot .iphone { transition: none; animation: none; }
+
+/* =========================================================
+   Laptop mockup — the screen is exactly 16:10; page tops are
+   cut to 16:10 for thumbnails, full pages scroll inside it.
+   Sizes use cqw so lid, bezel and base scale together.
+   ========================================================= */
+.laptop { display: block; width: 100%; container-type: inline-size; }
+.laptop__inner { display: block; padding: 0 5.5cqw; }
+.laptop__lid {
+  position: relative; display: block; padding: 2.4cqw 2.4cqw 2.6cqw;
+  border-radius: 2.6cqw 2.6cqw .9cqw .9cqw; background: #141417;
+  box-shadow: 0 0 0 .35cqw #3b3b41, 0 26px 44px -26px rgba(40, 40, 30, .55);
+}
+.laptop__cam { position: absolute; left: 50%; top: .9cqw; width: .75cqw; height: .75cqw; border-radius: 50%; transform: translateX(-50%); background: #2e2e33; box-shadow: inset 0 0 0 .18cqw #1f1f23; }
+.laptop__screen { display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: .5cqw; background: #fff; }
+.laptop__screen img { display: block; width: 100%; height: auto; }
+.laptop__screen--scroll { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.laptop__screen--scroll::-webkit-scrollbar { display: none; }
+.laptop__screen--scroll:focus-visible { outline: 2px solid #ff5a1f; outline-offset: 2px; }
+.laptop__base {
+  position: relative; display: block; height: 2.6cqw; margin: 0 -5.5cqw;
+  border-radius: .4cqw .4cqw 3.2cqw 3.2cqw / .4cqw .4cqw 2.2cqw 2.2cqw;
+  background: linear-gradient(180deg, #e3e3e8 0%, #c4c4cb 55%, #9d9da5 100%);
+  box-shadow: 0 14px 22px -14px rgba(0,0,0,.45);
+}
+.laptop__base::after { content: ""; position: absolute; left: 50%; top: 0; width: 15cqw; height: .9cqw; transform: translateX(-50%); border-radius: 0 0 1cqw 1cqw; background: #a9a9b1; }
+
+/* screenshots of the old site: shown as captured, in a simple browser card */
+.oldshot { display: block; padding: 10px; border-radius: 14px; background: #fff; border: 1px solid rgba(10,10,10,.1); box-shadow: 0 18px 30px -22px rgba(0,0,0,.35); }
+.oldshot img { display: block; width: 100%; height: auto; border-radius: 6px; }
+
+/* gallery tweaks for laptop projects */
+.gal--laptop .gal__grid { grid-template-columns: repeat(auto-fill, minmax(clamp(260px, 14rem + 10vw, 380px), 1fr)); }
+.gal--laptop .gal__item .laptop, .gal--laptop .gal__item .oldshot { transition: transform .45s var(--ease-out); }
+.gal--laptop .gal__item:hover .laptop, .gal--laptop .gal__item:hover .oldshot { transform: translateY(-5px); }
+.gal--laptop [data-gal-group="old"] .gal__grid { align-items: start; }
+.gal--laptop .gal__stage-shot { width: 100%; }
+.gal--laptop .gal__stage-shot .laptop { width: min(1080px, 82vw, calc((100vh - 290px) * 1.48)); }
+.gal--laptop .gal__stage-shot .oldshot { width: auto; max-width: min(1000px, 82vw); }
+.gal--laptop .gal__stage-shot .oldshot img { width: auto; max-width: 100%; max-height: calc(100vh - 320px); margin: 0 auto; }
+@media (max-width: 720px) {
+  .gal--laptop .gal__grid { grid-template-columns: 1fr; }
+  .gal--laptop .gal__stage-shot .laptop { width: 92vw; }
+}
+
+/* tablet frame (responsive concept) */
+.tablet { display: block; width: 100%; container-type: inline-size; }
+.tablet__body { display: block; padding: 4.5cqw; border-radius: 7cqw; background: #141417; box-shadow: 0 0 0 .6cqw #3b3b41, 0 26px 40px -24px rgba(40,40,30,.5); }
+.tablet__screen { display: block; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 2.6cqw; background: #f4efe3; }

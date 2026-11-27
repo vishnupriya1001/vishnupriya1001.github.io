@@ -1,0 +1,185 @@
+<!doctype html>
+<!-- Preview only: three standard footer options (no picture). Not linked from the site. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Footer options — preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Montserrat:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root { --cream: #f9f3e8; --paper: #fffaf2; --amber: #f9a31c; --orange: #e2672b; --orange-text: #b84d1d; --sel: #ff5a1f; --ink: #0a0a0a; --ink-soft: #4a433b; --line: rgba(10,10,10,.1);
+          --f-body: "Poppins", system-ui, sans-serif; --f-display: "Montserrat", system-ui, sans-serif; --ease: cubic-bezier(.22,1,.36,1); --gutter: clamp(16px, 6vw, 140px); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #ece4d6; font-family: var(--f-body); color: var(--ink); }
+  a { color: inherit; text-decoration: none; }
+  ul { list-style: none; }
+  /* page chrome for comparing (not part of the designs) */
+  .intro-bar { max-width: 1320px; margin: 0 auto; padding: 28px 16px 8px; }
+  .intro-bar h1 { font: 800 clamp(22px, 2.6vw, 30px)/1.2 var(--f-display); }
+  .intro-bar p { color: var(--ink-soft); margin-top: 6px; }
+  .opt { max-width: 1320px; margin: 26px auto 0; padding: 0 16px; }
+  .opt__label { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; font: 700 16px/1.2 var(--f-display); }
+  .opt__label small { font: 500 13px/1.4 var(--f-body); color: var(--ink-soft); }
+  .opt__label b { font: 700 11px/1 var(--f-body); letter-spacing: .1em; text-transform: uppercase; color: #fff; background: var(--sel); padding: 5px 9px; border-radius: 999px; }
+  .frame { border-radius: 14px; overflow: hidden; box-shadow: 0 18px 40px -30px rgba(60,40,10,.6); background: var(--cream); }
+  .frame__above { height: 56px; background: var(--cream); display: flex; align-items: center; justify-content: center; font-size: 12px; color: rgba(10,10,10,.35); letter-spacing: .1em; text-transform: uppercase; border-bottom: 1px dashed rgba(10,10,10,.08); }
+
+  /* shared bits */
+  .logo { display: inline-flex; align-items: center; gap: 12px; }
+  .logo svg { width: 40px; height: auto; flex: none; }
+  .logo b { display: block; font: 700 17px/1.1 var(--f-display); }
+  .logo small { display: block; margin-top: 4px; font: 600 10.5px/1 var(--f-body); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-soft); }
+  .btn { display: inline-flex; align-items: center; gap: 10px; font: 600 15px/1 var(--f-body); padding: 14px 22px; border-radius: 999px; transition: transform .35s var(--ease), background-color .25s, color .25s; }
+  .btn svg { width: 18px; height: 18px; }
+  .btn--amber { background: var(--amber); color: var(--ink); }
+  .btn--ghost { box-shadow: inset 0 0 0 1.5px currentColor; }
+  .btn:hover { transform: translateY(-2px); }
+  .soc { display: flex; gap: 6px; }
+  .soc a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; transition: background-color .25s, color .25s; }
+  .soc svg { width: 20px; height: 20px; }
+  .links { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+  .links a { padding: 10px 10px; font-size: 14.5px; font-weight: 500; border-radius: 8px; transition: color .25s; }
+  .links a:hover { color: var(--orange-text); }
+  .copy { font-size: 13px; color: var(--ink-soft); }
+  .top { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; padding: 10px 0; }
+  .top svg { width: 16px; height: 16px; }
+
+  /* ===================== 1 · Centred & simple ===================== */
+  .f1 { background: var(--cream); padding: clamp(56px, 7vw, 96px) var(--gutter) 28px; text-align: center; border-top: 1px solid var(--line); }
+  .f1 h2 { font: 800 clamp(30px, 3.6vw, 48px)/1.1 var(--f-display); letter-spacing: -.02em; }
+  .f1 p.sub { max-width: 34em; margin: 14px auto 0; font-size: clamp(15px, 1.1vw, 17px); line-height: 1.6; color: var(--ink-soft); }
+  .f1 .ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 26px; }
+  .f1 .soc { justify-content: center; margin-top: 26px; }
+  .f1 .soc a:hover { background: var(--amber); }
+  .f1 .bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 20px; margin-top: clamp(40px, 5vw, 64px); padding-top: 18px; border-top: 1px solid var(--line); }
+  .f1 .links { justify-content: center; }
+
+  /* ===================== 2 · Classic columns ===================== */
+  .f2 { background: var(--paper); padding: clamp(48px, 6vw, 80px) var(--gutter) 24px; border-top: 1px solid var(--line); }
+  .f2 .cta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 22px 40px; padding-bottom: clamp(32px, 4vw, 48px); border-bottom: 1px solid var(--line); }
+  .f2 .cta h2 { font: 800 clamp(28px, 3.2vw, 44px)/1.1 var(--f-display); letter-spacing: -.02em; }
+  .f2 .cta p { margin-top: 10px; max-width: 30em; font-size: 15.5px; line-height: 1.6; color: var(--ink-soft); }
+  .f2 .cta .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+  .f2 .cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; padding: clamp(32px, 4vw, 48px) 0; }
+  .f2 .cols p.blurb { margin-top: 14px; max-width: 24em; font-size: 14.5px; line-height: 1.6; color: var(--ink-soft); }
+  .f2 h3 { font: 600 12px/1 var(--f-body); letter-spacing: .14em; text-transform: uppercase; color: var(--orange-text); margin-bottom: 10px; }
+  .f2 .col .links { flex-direction: column; gap: 0; }
+  .f2 .col .links a { padding: 8px 0; }
+  .f2 .col .links a span { font-size: 13px; color: var(--ink-soft); }
+  .f2 .bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 20px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .f2 .soc { margin-left: -12px; margin-top: 6px; }
+  .f2 .soc a:hover { background: var(--amber); }
+
+  /* ===================== 3 · Dark band ===================== */
+  .f3 { background: #121010; color: #f6efe4; padding: clamp(56px, 7vw, 104px) var(--gutter) 26px; position: relative; overflow: hidden; }
+  .f3::before { content: ""; position: absolute; right: -120px; top: -140px; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(closest-side, rgba(249,163,28,.22), transparent); }
+  .f3 .eyebrow { font: 600 12.5px/1 var(--f-body); letter-spacing: .16em; text-transform: uppercase; color: var(--amber); }
+  .f3 h2 { margin-top: 14px; font: 800 clamp(36px, 5.6vw, 84px)/1.02 var(--f-display); letter-spacing: -.03em; }
+  .f3 h2 em { font-style: normal; color: var(--amber); }
+  .f3 .mail { display: inline-flex; align-items: center; gap: 14px; margin-top: clamp(22px, 3vw, 34px); font: 600 clamp(18px, 2vw, 26px)/1.2 var(--f-body); border-bottom: 2px solid var(--amber); padding-bottom: 6px; transition: color .25s; }
+  .f3 .mail:hover { color: var(--amber); }
+  .f3 .mail svg { width: 24px; height: 24px; }
+  .f3 .sub { margin-top: 16px; max-width: 34em; font-size: 15px; line-height: 1.6; color: rgba(246,239,228,.7); }
+  .f3 .btn--ghost { margin-top: 22px; color: #f6efe4; }
+  .f3 .bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; margin-top: clamp(48px, 6vw, 80px); padding-top: 18px; border-top: 1px solid rgba(246,239,228,.14); }
+  .f3 .links a:hover, .f3 .top:hover { color: var(--amber); }
+  .f3 .soc a { color: #f6efe4; } .f3 .soc a:hover { background: rgba(246,239,228,.1); color: var(--amber); }
+  .f3 .copy { color: rgba(246,239,228,.6); }
+
+  @media (max-width: 760px) {
+    .f2 .cols { grid-template-columns: 1fr 1fr; }
+    .f2 .cols .brand { grid-column: 1 / -1; }
+    .f1 .bottom, .f2 .bottom, .f3 .bottom { flex-direction: column; align-items: flex-start; }
+    .f1 .bottom { align-items: center; }
+  }
+</style>
+</head>
+<body>
+<div class="intro-bar">
+  <h1>Footer options</h1>
+  <p>Three standard footers without the picture, using only your existing content. Each sits below a strip that stands in for the end of a page.</p>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 6.5 12 13l8.5-6.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3.5h7l4 4v13H7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 3.5v4h4M9.5 12h6M9.5 15.5h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-in" viewBox="0 0 24 24"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2 3.77-2 4.03 0 4.78 2.55 4.78 5.9V21h-4v-5.3c0-1.3-.03-2.9-1.85-2.9-1.85 0-2.13 1.4-2.13 2.8V21h-4z"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-be" viewBox="0 0 24 24"><path fill="currentColor" d="M2.5 6h5.2c2 0 3.4 1 3.4 2.7 0 1.1-.6 1.9-1.5 2.3 1.3.3 2 1.3 2 2.6 0 2-1.6 3.1-3.8 3.1H2.5zm2.4 4.3h2.5c.9 0 1.4-.4 1.4-1.1 0-.7-.5-1.1-1.4-1.1H4.9zm0 4.4h2.8c1 0 1.6-.5 1.6-1.3s-.6-1.3-1.6-1.3H4.9zM15 7h5v1.3h-5zm2.6 2.3c2.3 0 3.6 1.6 3.6 4v.6h-5.6c.1 1.2.8 1.9 2 1.9.8 0 1.4-.4 1.6-1h1.9c-.4 1.6-1.8 2.6-3.6 2.6-2.4 0-3.9-1.6-3.9-4.1 0-2.4 1.6-4 4-4zm-1.9 3.2h3.6c-.1-1-.7-1.6-1.7-1.6s-1.7.6-1.9 1.6z"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============ 1 ============ -->
+<section class="opt">
+  <div class="opt__label">1 · Centred & simple <small>Calm, minimal; the closest to today without the picture.</small></div>
+  <div class="frame">
+    <div class="frame__above">end of page</div>
+    <footer class="f1">
+      <h2>Let’s work together</h2>
+      <p class="sub">Have a project in mind, a job opportunity, or just want to say hi? I’d love to hear from you!</p>
+      <div class="ctas">
+        <a class="btn btn--amber" href="#"><svg><use href="#i-mail"/></svg>imvishnupriyar@gmail.com</a>
+        <a class="btn btn--ghost" href="#"><svg><use href="#i-doc"/></svg>View resume</a>
+      </div>
+      <ul class="soc"><li><a href="#" aria-label="LinkedIn"><svg><use href="#i-in"/></svg></a></li><li><a href="#" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a></li><li><a href="#" aria-label="Behance"><svg><use href="#i-be"/></svg></a></li></ul>
+      <div class="bottom">
+        <p class="copy">© 2026 Vishnupriya R. Designed &amp; crafted with curiosity</p>
+        <nav class="links" aria-label="Footer"><a href="#">Work</a><a href="#">About</a><a href="#">Skills</a><a href="#">Resume</a></nav>
+        <a class="top" href="#">Back to top <svg><use href="#i-up"/></svg></a>
+      </div>
+    </footer>
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="opt">
+  <div class="opt__label">2 · Classic columns <b>My pick</b> <small>The standard website footer: a contact row, then tidy columns.</small></div>
+  <div class="frame">
+    <div class="frame__above">end of page</div>
+    <footer class="f2">
+      <div class="cta">
+        <div><h2>Let’s work together</h2><p>Have a project in mind, a job opportunity, or just want to say hi? I’d love to hear from you!</p></div>
+        <div class="ctas"><a class="btn btn--amber" href="#"><svg><use href="#i-mail"/></svg>imvishnupriyar@gmail.com</a><a class="btn btn--ghost" href="#"><svg><use href="#i-doc"/></svg>View resume</a></div>
+      </div>
+      <div class="cols">
+        <div class="brand">
+          <a class="logo" href="#"><svg viewBox="42.7 0 172.2 182" fill="none" aria-hidden="true"><path d="M51.0999 8.3999H179.9V137.2H51.0999V8.3999Z" stroke-width="2.8" stroke="#111111"/><path d="M59.5 0H42.7V16.8H59.5V0Z" fill="#FF5A1F"/><path d="M188.3 0H171.5V16.8H188.3V0Z" fill="#FF5A1F"/><path d="M59.5 128.8H42.7V145.6H59.5V128.8Z" fill="#FF5A1F"/><path d="M188.3 128.8H171.5V145.6H188.3V128.8Z" fill="#FF5A1F"/><path d="M81.8999 42L115.5 106.4L149.1 42" stroke-width="16.8" stroke-miterlimit="12" stroke="#111111"/><path d="M182.7 137.2V176.4L192.5 166.6L199.5 182L207.9 178.5L200.9 163.1H214.9L182.7 137.2Z" fill="#111111"/></svg><span><b>Vishnupriya R</b><small>UI/UX Designer</small></span></a>
+          <p class="blurb">I turn ideas into simple, thoughtful digital experiences.</p>
+          <ul class="soc"><li><a href="#" aria-label="LinkedIn"><svg><use href="#i-in"/></svg></a></li><li><a href="#" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a></li><li><a href="#" aria-label="Behance"><svg><use href="#i-be"/></svg></a></li></ul>
+        </div>
+        <div class="col"><h3>Explore</h3><nav class="links" aria-label="Explore"><a href="#">Work</a><a href="#">About</a><a href="#">Skills</a><a href="#">Resume</a></nav></div>
+        <div class="col"><h3>Case studies</h3><nav class="links" aria-label="Case studies"><a href="#">Laundry App</a><a href="#">Period Wellness App</a><a href="#">weaveskart.com <span>redesign</span></a></nav></div>
+      </div>
+      <div class="bottom">
+        <p class="copy">© 2026 Vishnupriya R. Designed &amp; crafted with curiosity</p>
+        <a class="top" href="#">Back to top <svg><use href="#i-up"/></svg></a>
+      </div>
+    </footer>
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="opt" style="margin-bottom:48px">
+  <div class="opt__label">3 · Dark band <small>Bold contrast that clearly marks the end of the page.</small></div>
+  <div class="frame">
+    <div class="frame__above">end of page</div>
+    <footer class="f3">
+      <p class="eyebrow">Get in touch</p>
+      <h2>Let’s work <em>together</em></h2>
+      <a class="mail" href="#"><svg><use href="#i-mail"/></svg>imvishnupriyar@gmail.com</a>
+      <p class="sub">Have a project in mind, a job opportunity, or just want to say hi? I’d love to hear from you!</p>
+      <a class="btn btn--ghost" href="#"><svg><use href="#i-doc"/></svg>View resume</a>
+      <div class="bottom">
+        <nav class="links" aria-label="Footer"><a href="#">Work</a><a href="#">About</a><a href="#">Skills</a><a href="#">Resume</a></nav>
+        <ul class="soc"><li><a href="#" aria-label="LinkedIn"><svg><use href="#i-in"/></svg></a></li><li><a href="#" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a></li><li><a href="#" aria-label="Behance"><svg><use href="#i-be"/></svg></a></li></ul>
+        <p class="copy">© 2026 Vishnupriya R. Designed &amp; crafted with curiosity</p>
+      </div>
+    </footer>
+  </div>
+</section>
+</body>
+</html>
