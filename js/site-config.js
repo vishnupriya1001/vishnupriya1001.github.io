@@ -14,5 +14,5 @@ window.SITE = {
   // "Let's talk" form: paste your free Web3Forms access key here (get one at web3forms.com,
   // it is emailed to you). With a key, messages arrive in your inbox straight from the site.
   // Left empty, the form falls back to opening the visitor's email app.
-  formKey: "",
+  formKey: "5d2089e2-6080-4f0b-9bea-55943610eae7",
 };
