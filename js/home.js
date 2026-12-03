@@ -30,14 +30,16 @@
   }
   // OPENING (once per visit; ?intro replays it): her logo draws itself, her cursor clicks it, then the logo's frame
   // flies into place around "UI/UX Designer." while the page fades in. ~2.2 s; a click, tap, key or scroll speeds it up.
+  // Coming from another page of the site, the same logo is already drawn (the page transition's first half),
+  // so it starts at the click and goes straight into the flight.
   function initIntro(hero) {
-    const root = document.documentElement, intro = document.querySelector("[data-intro]");
-    if (!intro || !root.classList.contains("has-intro") || !window.gsap) { root.classList.remove("has-intro"); return false; }
-    if (scrollY > 40) { root.classList.remove("has-intro"); return false; }    // reloaded further down the page: skip it
-    const q = (s) => intro.querySelector(s);
-    const frame = q("[data-intro-frame]"), line = q("[data-intro-line]"), hs = [...intro.querySelectorAll("[data-intro-h]")];
-    const vPath = q("[data-intro-v] path"), cur = q("[data-intro-cursor]"), name = q("[data-intro-name]"), bg = q("[data-intro-bg]");
-    const lenis = window.Core && window.Core.lenis;
+    const root = document.documentElement, Core = window.Core, intro = document.querySelector("[data-intro]");
+    const arriving = root.classList.contains("is-arriving");
+    const skip = () => { root.classList.remove("has-intro"); if (arriving && Core && Core.introArrive) Core.introArrive(); return false; };
+    if (!intro || !root.classList.contains("has-intro") || !window.gsap || !Core || !Core.introDraw) return skip();
+    if (scrollY > 40) return skip();    // reloaded further down the page: skip it
+    const { frame, line, hs, vPath, cur, name, bg } = Core.introParts;
+    const lenis = Core.lenis;
     if (lenis) lenis.stop();
 
     // where the hero's frame and cursor will be once the hero has arrived (measured with its animations switched off)
@@ -52,17 +54,9 @@
     // the logo, centred
     const f0 = frame.getBoundingClientRect();
     gsap.set(frame, { left: f0.left, top: f0.top, width: f0.width, height: f0.height, translate: "0 0" });
-    gsap.set(hs, { width: Math.round(f0.width * .13), height: Math.round(f0.width * .13) });   // fixed squares, so they don't stretch with the frame
-    const cw = cur.getBoundingClientRect().width || 22;
-    gsap.set(cur, { x: f0.right - 2 + 70, y: f0.bottom - 2 + 60 });
 
     const tl = gsap.timeline({ defaults: { ease: "power3.out" }, onComplete: done });
-    tl.to(line, { clipPath: "inset(0% 0% 0% 0%)", duration: .55, ease: "power2.inOut" }, .15)
-      .to(hs, { scale: 1, duration: .32, stagger: .06, ease: "back.out(2.4)" }, .45)
-      .to(vPath, { strokeDashoffset: 0, duration: .45, ease: "power2.inOut" }, .55)
-      .to(name, { opacity: 1, y: -6, duration: .5 }, .8)
-      .to(cur, { opacity: 1, x: f0.right - 2, y: f0.bottom - 2, duration: .55 }, .85)
-      .to(cur, { scale: .82, duration: .09, yoyo: true, repeat: 1, ease: "power1.inOut", transformOrigin: "0 0" }, 1.42)
+    Core.introDraw(tl, f0)          // the drawing (shared with the page transition), ending in her cursor's click
       .add("fly", 1.62)
       .to([vPath.parentNode, name], { opacity: 0, duration: .2, ease: "power1.out" }, "fly-=.2")
       .call(() => hero.classList.add("is-in"), null, "fly")
@@ -83,12 +77,17 @@
     addEventListener("wheel", hurry, { passive: false });
     addEventListener("touchmove", hurry, { passive: false });
 
+    // arriving from another page: the logo is already drawn, so start at her cursor's click
+    root.classList.remove("is-arriving");
+    if (arriving) tl.seek(1.42);
+
     function done() {
       removeEventListener("keydown", hurry); removeEventListener("wheel", hurry); removeEventListener("touchmove", hurry);
+      intro.removeEventListener("pointerdown", hurry);
       hero.classList.add("is-handoff");          // the hero's own frame and cursor appear exactly where the flying ones landed
       root.classList.remove("has-intro");
       requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.remove("is-handoff")));
-      intro.remove();
+      Core.introReset();                         // kept (hidden) for the page transition when she leaves the homepage
       if (lenis) lenis.start();
     }
     return true;

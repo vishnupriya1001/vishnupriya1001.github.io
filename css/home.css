@@ -433,24 +433,7 @@
 }
 
 
-/* ---------------- OPENING (once per visit; ?intro replays it) ----------------
-   her logo draws itself on a clean canvas (frame, orange corners, the V), her cursor clicks it,
-   then the frame flies into place around "UI/UX Designer." and the page fades in underneath */
-.intro { display: none; }
-.has-intro .intro { display: block; position: fixed; inset: 0; z-index: 300; pointer-events: auto; cursor: pointer; }
-.intro__bg { position: absolute; inset: 0; background-color: var(--cream); background-image: radial-gradient(rgba(10,10,10,.12) 1.1px, transparent 1.6px); background-size: 24px 24px; background-position: center; }
-.intro__frame { position: absolute; left: 50%; top: 50%; width: var(--s); height: var(--s); --s: clamp(76px, 8vw, 112px); translate: -50% -50%; }
-.intro__line { position: absolute; inset: 0; border: 2.5px solid var(--ink); clip-path: inset(0 100% 100% 0); }
-.intro__frame i { position: absolute; width: 13%; height: 13%; background: var(--o, #ff5a1f); border: 0 solid #ff5a1f; border-radius: 1px; translate: -50% -50%; scale: 0; }
-.intro__frame i:nth-of-type(1) { left: 0; top: 0; }
-.intro__frame i:nth-of-type(2) { left: 100%; top: 0; }
-.intro__frame i:nth-of-type(3) { left: 0; top: 100%; }
-.intro__frame i:nth-of-type(4) { left: 100%; top: 100%; }
-.intro__v { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.intro__v path { fill: none; stroke: var(--ink); stroke-width: 16.8; stroke-miterlimit: 12; stroke-dasharray: 1; stroke-dashoffset: 1; }
-.intro__cursor { position: absolute; left: 0; top: 0; width: calc(var(--s, 100px) * .2); min-width: 18px; max-width: 24px; height: auto; fill: var(--ink); stroke: #fff; stroke-width: 1.5px; paint-order: stroke; overflow: visible; opacity: 0; filter: drop-shadow(0 3px 4px rgba(0,0,0,.18)); }
-.intro__name { position: absolute; left: 50%; top: calc(50% + clamp(76px, 8vw, 112px) / 2 + 30px); translate: -50% 0; text-align: center; font: 700 clamp(17px, .9rem + .4vw, 21px)/1.2 var(--f-display); letter-spacing: -.01em; color: var(--ink); white-space: nowrap; opacity: 0; }
-.intro__name span { display: block; margin-top: 6px; font: 600 11px/1 var(--f-body); letter-spacing: .2em; text-transform: uppercase; color: var(--orange-text); }
+/* ---------------- OPENING (once per visit; ?intro replays it): the shared V-logo animation lives in base.css ---------------- */
 /* while the opening plays, the hero's own frame and cursor wait; the flying frame lands exactly on them */
 .has-intro .heroB__frame, .has-intro .heroB__cursor { visibility: hidden; }
 .heroB.is-measure, .heroB.is-measure *, .heroB.is-handoff .heroB__frame, .heroB.is-handoff .heroB__frame i, .heroB.is-handoff .heroB__cursor { transition: none !important; }

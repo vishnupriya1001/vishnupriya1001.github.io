@@ -201,7 +201,8 @@
 
       // small-screen list gets the icon too
       li.insertAdjacentHTML("afterbegin", `<img class="road__icon" src="assets/about/milestones/${li.dataset.icon}.webp" width="58" height="58" alt="" loading="lazy">`);
-      return { line, dot, ring, badge, text, len: lenAt(dx, dy) };
+      // ys / ty: the milestone's vertical extent on the map (badge, icon circle, dot, text), for the camera
+      return { line, dot, ring, badge, text, len: lenAt(dx, dy), ys: [by - 41, by + 41, ry - 51, ry + 51, dy], ty: +ty };
     });
 
     return { stage, center, reveal, total, milestones, marker: $("[data-road-marker]", stage) };
@@ -222,7 +223,7 @@
       gsap.set([m.ring, m.badge, m.dot], { scale: 0 });
       gsap.set(m.text, { autoAlpha: 0, y: 16 });
       m.tl = gsap.timeline({ paused: true })
-        .to(m.dot, { scale: 1, duration: 0.35, ease: "back.out(3)", onStart: () => { m.dot.classList.remove("is-hit"); void m.dot.offsetWidth; m.dot.classList.add("is-hit"); } })
+        .to(m.dot, { scale: 1, duration: 0.35, ease: "back.out(3)" })
         .to(m.line, { strokeDashoffset: 0, duration: 0.7, ease: "power2.inOut" }, 0.1)
         .to(m.ring, { scale: 1, duration: 0.6, ease: "back.out(2.2)" }, 0.3)
         .to(m.badge, { scale: 1, duration: 0.6, ease: "back.out(2.6)" }, 0.55)
@@ -230,26 +231,122 @@
       m.on = false;
     });
 
-    // start so the road is already partly painted when the stage enters
-    const state = { len: 0 };
-    const apply = () => {
-      const len = state.len;
-      reveal.style.strokeDashoffset = total - len;
-      const k = stage.clientWidth / 1440;
-      const p = center.getPointAtLength(Math.max(0, Math.min(total, len)));
-      marker.style.transform = `translate(${p.x * k}px, ${p.y * k}px)`;
-      marker.style.opacity = p.x < 10 || p.x > 1430 ? 0 : 1;
-      milestones.forEach((m) => {
-        const hit = len >= m.len;
-        if (hit !== m.on) { m.on = hit; hit ? m.tl.play() : m.tl.reverse(); }
+    // The map is taller than the screen and the road zig-zags between its top and bottom, so the roadmap is pinned
+    // while the vehicle drives and a "camera" glides up and down with it. Each milestone opens only when the vehicle
+    // reaches it (strictly 01 → 08), and the camera frames that milestone so it's on screen and readable.
+    const view = document.createElement("div");
+    view.className = "road__view";
+    stage.parentNode.insertBefore(view, stage);
+    view.appendChild(stage);
+
+    const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+    const smooth = (u) => u * u * (3 - 2 * u);
+    const NAV = 88;                       // the scrolled navbar (72px) plus a little air
+    let k = 1, vh = 0, maxCam = 0, keys = [];
+    const measure = () => {
+      k = stage.clientWidth / 1440;
+      vh = view.clientHeight;
+      maxCam = Math.max(0, stage.offsetHeight - vh);
+      // where the camera rests for each milestone: its whole block (badge, icon, dot, text) in view, pushed to the
+      // edge away from where the road goes next (top-row points sit just under the navbar because the road then
+      // heads down, bottom-row points sit at the bottom), so the story stays on screen as long as possible
+      const blocks = milestones.map((m) => {
+        const ys = [...m.ys, m.ty, m.ty + m.text.offsetHeight / k];
+        return { top: Math.min(...ys) * k, bottom: Math.max(...ys) * k };
+      });
+      keys = milestones.map((m, i) => {
+        const b = blocks[i], other = blocks[i + 1] || blocks[i - 1];
+        const goesDown = (other.top + other.bottom) / 2 > (b.top + b.bottom) / 2;
+        const cam = goesDown ? b.top - (NAV + 12) : b.bottom - (vh - 16);
+        return { len: m.len, cam: clamp(cam, 0, maxCam) };
       });
     };
-    gsap.to(state, {
-      len: total, ease: "none", onUpdate: apply,
-      scrollTrigger: { trigger: stage, start: "top 75%", end: "bottom 80%", scrub: 0.8, invalidateOnRefresh: true },
+    // camera position for a point on the road: rests on the milestone just reached, then glides to the next one
+    // (starting halfway there, so there's time to read it), always keeping the vehicle on screen
+    const camAt = (len, vy) => {
+      let cam;
+      if (len <= keys[0].len) cam = keys[0].cam;
+      else if (len >= keys[keys.length - 1].len) cam = keys[keys.length - 1].cam;
+      else {
+        const i = keys.findIndex((kf) => kf.len > len), a = keys[i - 1], b = keys[i];
+        const u = clamp(((len - a.len) / (b.len - a.len) - 0.5) / 0.45, 0, 1);
+        cam = a.cam + (b.cam - a.cam) * smooth(u);
+      }
+      cam = clamp(cam, vy - (vh - 34), vy - (NAV + 34));   // the vehicle (about 56px) stays fully on screen
+      return clamp(cam, 0, maxCam);
+    };
+
+    // The vehicle never stops: it drives continuously, easing off a little as it passes each milestone
+    // (like a car slowing past a viewpoint, so its story can be read) and picking up speed in between.
+    // pace(len) = how much scrolling one bit of road takes; 1 is the cruising pace.
+    // Where the road leaves a point's story on screen only briefly (right after 07 it drops straight down the
+    // right edge), the vehicle eases off a little more there; it never stops.
+    const EASE = 3, EASE_MAX = 5;
+    milestones.forEach((m) => { m.ease = EASE; m.easeAt = m.len + total * 0.025; m.easeW = total * 0.04; });
+    const pace = (l) => 1 + milestones.reduce((s, m) => s + m.ease * Math.exp(-(((l - m.easeAt) / m.easeW) ** 2)), 0);
+    // table from road length to "trip" (accumulated pace), so a scroll position maps to a point on the road
+    const N = 800, tripAt = [0];
+    let trip = 0;
+    const buildPace = () => {
+      // how far the vehicle drives after each point while that point's text is still fully on screen
+      const wins = milestones.map((m, i) => {
+        const end = total, step = total / 400;
+        let l = m.len;
+        for (; l < end; l += step) {
+          const p = center.getPointAtLength(l), top = m.ty * k - camAt(l, p.y * k);
+          if (top < NAV - 16 || top + m.text.offsetHeight > vh - 8) break;
+        }
+        return Math.max(step, l - m.len);
+      });
+      const enough = total * 0.08;                          // a comfortable reading window, in road length
+      milestones.forEach((m, i) => {
+        m.ease = clamp(EASE * enough / wins[i], EASE, EASE_MAX);
+        m.easeAt = m.len + wins[i] / 2;                       // slowest in the middle of its reading window
+        m.easeW = Math.max(total * 0.03, wins[i] * 0.6);
+      });
+      for (let j = 1; j <= N; j++) tripAt[j] = tripAt[j - 1] + pace((j - 0.5) * total / N) * total / N;
+      trip = tripAt[N];
+    };
+    const roadAt = (v) => {
+      v = clamp(v, 0, trip);
+      let lo = 0, hi = N;
+      while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (tripAt[mid] <= v) lo = mid; else hi = mid; }
+      const f = (v - tripAt[lo]) / ((tripAt[hi] - tripAt[lo]) || 1);
+      return (lo + f) * total / N;
+    };
+
+    const remeasure = () => { measure(); buildPace(); };
+    const state = { p: 0 };                         // 0 → 1 over the whole drive
+    const apply = () => {
+      const len = roadAt(state.p * trip);
+      reveal.style.strokeDashoffset = total - len;
+      const p = center.getPointAtLength(clamp(len, 0, total));
+      marker.style.transform = `translate(${p.x * k}px, ${p.y * k}px)`;
+      marker.style.opacity = p.x < 10 || p.x > 1430 ? 0 : 1;
+      if (keys.length) stage.style.transform = `translate3d(0, ${-camAt(len, p.y * k).toFixed(1)}px, 0)`;
+      milestones.forEach((m) => {
+        const hit = len >= m.len;
+        if (hit === m.on) return;
+        m.on = hit;
+        if (hit) { m.dot.classList.remove("is-hit"); void m.dot.offsetWidth; m.dot.classList.add("is-hit"); }   // the dot pings
+        hit ? m.tl.play() : m.tl.reverse();
+      });
+    };
+
+    // desktop only (phones and tablets get the vertical list instead)
+    gsap.matchMedia().add("(min-width: 1024px)", () => {
+      remeasure();
+      const drive = () => Math.round(stage.offsetHeight * 2);     // how much scrolling the whole drive takes
+      ScrollTrigger.create({ trigger: view, start: "top top", end: () => "+=" + drive(), pin: true, invalidateOnRefresh: true, onRefresh: remeasure });
+      // the road starts painting as the map comes up the screen, then keeps going while it's pinned
+      gsap.to(state, {
+        p: 1, ease: "none", onUpdate: apply,
+        scrollTrigger: { trigger: view, start: "top 70%", end: () => "+=" + (drive() + innerHeight * 0.7), scrub: 0.8, invalidateOnRefresh: true },
+      });
+      apply();
+      return () => { stage.style.transform = ""; };
     });
-    apply();
-    addEventListener("resize", apply);
+    addEventListener("resize", () => { remeasure(); apply(); });
   }
 
   function animateRoadList() {

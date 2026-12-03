@@ -53,7 +53,7 @@
 
   gsap.registerPlugin(ScrollTrigger);
   initLenis();
-  initCurtain();
+  initTransition();
   if (finePointer) { initCursor(); initMagnetic(); }
 
   // reveals run after fonts so line-splitting measures the real text
@@ -214,20 +214,77 @@
   }
 
   /* =======================================================
-     Page transition curtain
+     Page transition: her V-logo animation (the same one as the homepage opening).
+     Leaving: the dotted canvas fades in and the logo draws itself (frame, orange corners,
+     the V, her name), her cursor clicks it, then the next page loads.
+     Arriving: the finished logo is already on screen and the canvas lifts away
+     (on the homepage, home.js flies the frame into the hero, exactly like the opening).
      ======================================================= */
-  function initCurtain() {
-    const curtain = $("[data-curtain]");
-    if (!curtain) return;
-    // curtain timings: quick enough that moving between pages never feels like waiting
-    const T = { out: 0.4, inDelay: 0, inDur: 0.5, arrive: 0.2, logoDelay: 0.08, logoDur: 0.35 };
-    if (root.classList.contains("is-arriving")) {
-      Core.arrivalDelay = T.arrive;
-      try { sessionStorage.removeItem("pt"); } catch (e) {}
-      gsap.set(curtain, { yPercent: 0 });
+  function initTransition() {
+    const intro = $("[data-intro]");
+    if (!intro) return;
+    const q = (s) => intro.querySelector(s);
+    const P = Core.introParts = {
+      intro, frame: q("[data-intro-frame]"), line: q("[data-intro-line]"), hs: $$("[data-intro-h]", intro),
+      v: q("[data-intro-v]"), vPath: q("[data-intro-v] path"), cur: q("[data-intro-cursor]"), name: q("[data-intro-name]"), bg: q("[data-intro-bg]"),
+    };
+    const parts = () => [intro, P.frame, P.line, ...P.hs, P.v, P.vPath, P.cur, P.name, P.bg];
+
+    // the drawing itself, added to a timeline from time `at` (f0 = the centred frame's box); ends with the click at at+1.6 s
+    Core.introDraw = (tl, f0, at = 0) => {
+      gsap.set(P.hs, { width: Math.round(f0.width * .13), height: Math.round(f0.width * .13) });   // fixed squares, so they don't stretch with the frame
+      gsap.set(P.cur, { left: 0, top: 0, x: f0.right - 2 + 70, y: f0.bottom - 2 + 60 });
+      return tl.to(P.line, { clipPath: "inset(0% 0% 0% 0%)", duration: .55, ease: "power2.inOut" }, at + .15)
+        .to(P.hs, { scale: 1, duration: .32, stagger: .06, ease: "back.out(2.4)" }, at + .45)
+        .to(P.vPath, { strokeDashoffset: 0, duration: .45, ease: "power2.inOut" }, at + .55)
+        .to(P.name, { opacity: 1, y: -6, duration: .5 }, at + .8)
+        .to(P.cur, { opacity: 1, x: f0.right - 2, y: f0.bottom - 2, duration: .55 }, at + .85)
+        .to(P.cur, { scale: .82, duration: .09, yoyo: true, repeat: 1, ease: "power1.inOut", transformOrigin: "0 0" }, at + 1.42);
+    };
+    // back to the untouched, hidden logo
+    // (inline styles and GSAP's cached transforms go completely: a left-over transform would double the CSS centring)
+    Core.introReset = () => {
+      gsap.killTweensOf(parts());
+      parts().forEach((el) => { el.removeAttribute("style"); delete el._gsap; });
+      root.classList.remove("intro-on");
+    };
+
+    // arriving on a page (not the homepage hero): the finished logo fades, then the canvas lifts off the page
+    Core.introArrive = () => {
+      const c = P.cur.getBoundingClientRect();
+      // hold the finished logo in inline styles, so swapping the arriving class for "intro-on" changes nothing on screen
+      gsap.set(P.line, { clipPath: "inset(0% 0% 0% 0%)" });
+      gsap.set(P.hs, { scale: 1 });
+      gsap.set(P.vPath, { strokeDashoffset: 0 });
+      gsap.set(P.name, { opacity: 1, y: -6 });
+      gsap.set(P.cur, { opacity: 1, left: 0, top: 0, x: c.left, y: c.top });
+      root.classList.add("intro-on");
       root.classList.remove("is-arriving");
-      gsap.to(curtain, { yPercent: -101, duration: T.inDur, ease: "expo.inOut", delay: T.inDelay });
+      gsap.timeline({ onComplete: Core.introReset })
+        .to([P.v, P.name], { opacity: 0, duration: .2, ease: "power1.out" }, .05)
+        .to(intro, { opacity: 0, duration: .45, ease: "power1.inOut" }, .2);
+    };
+
+    if (root.classList.contains("is-arriving")) {
+      Core.arrivalDelay = 0.35;
+      try { sessionStorage.removeItem("pt"); } catch (e) {}
+      if (!root.classList.contains("has-intro")) Core.introArrive();   // the homepage hero does its own hand-off
     }
+
+    let leaving = false;
+    const leave = (href) => {
+      if (leaving) return;
+      leaving = true;
+      try { sessionStorage.setItem("pt", "1"); } catch (err) {}
+      Core.introReset();
+      root.classList.add("intro-on");
+      if (Core.lenis) Core.lenis.stop();
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" }, onComplete: () => { location.href = href; } });
+      tl.fromTo(P.bg, { opacity: 0 }, { opacity: 1, duration: .3, ease: "power1.out" }, 0);
+      Core.introDraw(tl, P.frame.getBoundingClientRect(), .1);
+      tl.to({}, { duration: .12 });   // a beat after the click, then the next page
+      tl.timeScale(1.5);               // the same animation, a little quicker, so moving between pages stays snappy
+    };
     $$("a[href]").forEach((a) => {
       const href = a.getAttribute("href");
       if (!href || href.startsWith("#") || a.target === "_blank" || /^(mailto:|tel:|https?:)/.test(href)) return;
@@ -236,16 +293,17 @@
       a.addEventListener("click", (e) => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
         e.preventDefault();
-        try { sessionStorage.setItem("pt", "1"); } catch (err) {}
-        gsap.fromTo(curtain, { yPercent: 101 }, {
-          yPercent: 0, duration: T.out, ease: "expo.inOut",
-          onComplete: () => { location.href = href; },
-        });
-        gsap.fromTo($("img", curtain), { scale: 0.6, rotate: -20 }, { scale: 1, rotate: 0, duration: T.logoDur, ease: "back.out(2)", delay: T.logoDelay });
+        leave(href);
       });
     });
-    // returning with the back button from bfcache: make sure the curtain is gone
-    addEventListener("pageshow", (e) => { if (e.persisted) gsap.set(curtain, { yPercent: 101 }); });
+    // returning with the back button from bfcache: make sure the logo screen is gone
+    addEventListener("pageshow", (e) => {
+      if (!e.persisted) return;
+      leaving = false;
+      Core.introReset();
+      root.classList.remove("is-arriving", "has-intro");
+      if (Core.lenis) Core.lenis.start();
+    });
   }
 
   /* =======================================================

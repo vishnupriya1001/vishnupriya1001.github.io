@@ -35,6 +35,9 @@
 .cv__head::after {   /* a single orange accent line, like the selection frames elsewhere */
   content: ""; position: absolute; left: clamp(22px, 1rem + 3vw, 64px); bottom: 0; width: 64px; height: 3px; background: #ff5a1f; border-radius: 2px 2px 0 0;
 }
+/* her photo beside the name: a 4:5 portrait, never stretched */
+.cv__who { display: flex; align-items: center; gap: clamp(16px, .75rem + 1.2vw, 28px); }
+.cv__photo { flex: none; width: clamp(84px, 4.5rem + 3vw, 124px); height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: clamp(12px, .6rem + .4vw, 18px); box-shadow: 0 0 0 4px #fffdf8, 0 14px 30px -18px rgba(130, 82, 5, .6); }
 .cv__name { font: 800 clamp(2rem, 1.3rem + 2.6vw, 3.5rem)/1 var(--f-display); letter-spacing: -.035em; }
 .cv__role { margin-top: 10px; font: 600 clamp(13px, .75rem + .25vw, 15px)/1 var(--f-body); letter-spacing: .2em; text-transform: uppercase; color: var(--rust); }
 .cv__contact { display: grid; gap: 8px; font-size: 14px; }
@@ -116,7 +119,7 @@
 
 /* ---------- print: just the sheet, clean and white ---------- */
 @media print {
-  .nav, .cv__top, .cv__back, .cursor, .curtain, .skip { display: none !important; }
+  .nav, .cv__top, .cv__back, .cursor, .intro, .skip { display: none !important; }
   body { background: #fff; }
   .cv { padding: 0; max-width: none; }
   .cv__sheet { margin: 0; box-shadow: none; border-radius: 0; }

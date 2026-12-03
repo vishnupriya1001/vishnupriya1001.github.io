@@ -11,18 +11,23 @@
   <meta property="og:url" content="https://vishnupriya1001.github.io/" />
   <meta property="og:title" content="Vishnupriya R — UI/UX Designer" />
   <meta property="og:description" content="Portfolio of Vishnupriya R, a UI/UX designer in Trivandrum who designs in Figma and builds in HTML, CSS and JavaScript. Open to UI/UX roles." />
-  <meta property="og:image" content="https://vishnupriya1001.github.io/assets/share/home.jpg" />
+  <meta property="og:image" content="https://vishnupriya1001.github.io/assets/share/home.jpg?v=2" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Montserrat:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/base.css?v=20261126s" />
-  <link rel="stylesheet" href="css/home.css?v=20261126s" />
+  <link rel="stylesheet" href="css/base.css?v=20261203a" />
+  <link rel="stylesheet" href="css/home.css?v=20261203a" />
   <link rel="stylesheet" href="css/gallery.css?v=20261125u" />
   <link rel="stylesheet" href="css/talk.css?v=20261125u" />
-  <link rel="icon" href="assets/img/logo.webp" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="icon" href="favicon-16.png" type="image/png" sizes="16x16" />
+  <link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <script>
     // Hide animated elements before first paint (only when motion is allowed).
     // Safety net: if the scripts never start, show everything after 4 s.
@@ -31,11 +36,13 @@
     else {
       document.documentElement.classList.add("js-motion");
       try { if (sessionStorage.getItem("pt") === "1") document.documentElement.classList.add("is-arriving"); } catch (e) {}
-      // the logo-to-hero opening: once per visit, only when landing on the homepage itself
-      // (not when coming from another page of the site or straight to a section like #work); ?intro replays it
+      // the logo-to-hero opening: once per visit when landing on the homepage itself (not straight to a section
+      // like #work); ?intro replays it
       try {
         var forceIntro = /[?&]intro(=|&|$)/.test(location.search);
-        if (forceIntro || (!sessionStorage.getItem("introSeen") && !location.hash && !document.documentElement.classList.contains("is-arriving"))) {
+        var arriving = document.documentElement.classList.contains("is-arriving");
+        // coming from another page of the site: the same logo hands off to the hero (the transition's second half)
+        if (forceIntro || (!location.hash && (arriving || !sessionStorage.getItem("introSeen")))) {
           document.documentElement.classList.add("has-intro");
           sessionStorage.setItem("introSeen", "1");
         }
@@ -262,7 +269,6 @@
       </div>
       <div class="footer__actions">
         <button class="footer__mail" type="button" data-copy="imvishnupriyar@gmail.com" data-cursor="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 6.5 12 13l8.5-6.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span data-copy-label>imvishnupriyar@gmail.com</span></button>
-        <a class="btn footer__resume" href="resume.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 3.5v4h4M9.5 12h6M9.5 15.5h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>View resume</a>
       </div>
     </div>
     <div class="footer__bottom">
@@ -284,15 +290,14 @@
     <p class="intro__name" data-intro-name>Vishnupriya R<span>UI/UX Designer</span></p>
   </div>
 
-  <div class="curtain" data-curtain aria-hidden="true"><img src="assets/img/logo.webp" alt="" width="88" height="88" /></div>
   <div class="cursor" data-cursor-el aria-hidden="true"><span class="cursor__label"></span></div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
   <script src="js/site-config.js?v=20261127a"></script>
-  <script src="js/core.js?v=20261126r"></script>
-  <script src="js/home.js?v=20261126r"></script>
+  <script src="js/core.js?v=20261203e"></script>
+  <script src="js/home.js?v=20261203a"></script>
   <script src="js/gallery.js?v=20261126r"></script>
   <script src="js/talk.js?v=20261127a"></script>
 </body>

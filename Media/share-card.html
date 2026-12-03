@@ -1,54 +1,87 @@
 <!doctype html>
-<!-- Source for the link-preview images (assets/share/*.png). Not linked from the site.
-     Render: chrome --headless --screenshot --window-size=1200,630 "share-card.html?card=home" -->
-<html lang="en"><head><meta charset="utf-8" />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Montserrat:wght@600;700;800&family=Poppins:wght@400;500;600&display=swap" />
+<!-- Source for the link-preview images (assets/share/*.jpg). Not linked from the site.
+     Home card: built from the site's own CSS and the real homepage hero, so it always matches the site.
+     Render (from the site folder, served on localhost:5174):
+     chrome --headless --hide-scrollbars --window-size=1200,630 --screenshot=out.png "http://localhost:5174/Media/share-card.html?card=home" -->
+<html lang="en" class="reduced-motion"><head><meta charset="utf-8" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Montserrat:wght@500;600;700;800&family=Poppins:wght@400;500;600&display=swap" />
+<link rel="stylesheet" href="../css/base.css" />
+<link rel="stylesheet" href="../css/home.css" />
 <style>
-  * { box-sizing: border-box; margin: 0; }
-  html, body { width: 1200px; height: 630px; overflow: hidden; }
-  body { background: #f9f3e8; font-family: Poppins, sans-serif; color: #0a0a0a; position: relative; }
-  .dots { position: absolute; width: 230px; height: 150px; background: radial-gradient(#e2672b 2px, transparent 2.5px) 0 0/18px 18px; opacity: .35; }
-  .brand { position: absolute; left: 72px; top: 60px; display: flex; align-items: center; gap: 14px; }
-  .brand img { width: 54px; height: 54px; border-radius: 8px; }
-  .brand b { display: block; font: 700 22px/1.1 Montserrat; }
-  .brand small { display: block; font: 600 12px/1 Poppins; letter-spacing: .16em; color: #4a433b; margin-top: 5px; }
-  .copy { position: absolute; left: 72px; top: 190px; width: 620px; }
-  .hi { font: 400 34px/1 Kalam; color: #e2672b; }
-  h1 { font: 800 76px/1.02 Montserrat; letter-spacing: -.03em; margin-top: 10px; }
-  .role { display: inline-block; margin-top: 26px; padding: 14px 26px; border-radius: 999px; background: #f9a31c; font: 600 26px/1 Poppins; }
-  .line { margin-top: 28px; font: 400 22px/1.5 Poppins; color: #4a433b; max-width: 560px; }
-  .avatar { position: absolute; right: 20px; bottom: -40px; width: 560px; }
-  .blob { position: absolute; right: 70px; bottom: 0; width: 470px; height: 470px; border-radius: 50%; background: #f8d6a2; }
-  /* case study cards */
-  .case .copy { top: 175px; width: 520px; }
-  .eyebrow { font: 600 15px/1 Poppins; letter-spacing: .18em; color: #e2672b; text-transform: uppercase; }
-  .case h1 { font-size: 62px; margin-top: 18px; }
-  .case .line { font-size: 21px; margin-top: 20px; }
-  .shot { position: absolute; right: 64px; top: 64px; width: 520px; height: 502px; border-radius: 26px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(40,30,10,.55); }
-  .shot img { width: 100%; height: 100%; object-fit: cover; }
-  .by { position: absolute; left: 72px; bottom: 60px; font: 500 18px/1 Poppins; color: #4a433b; }
-  .by span { font: 400 26px/1 Kalam; color: #e2672b; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; margin: 0; }
+  body { background: var(--cream); position: relative; }
+  .cursor, .intro { display: none !important; }
+
+  /* her V logo + name, as in the navbar */
+  .card-brand { position: absolute; left: 64px; top: 50px; z-index: 5; display: flex; align-items: center; gap: 14px; color: var(--ink); }
+  .card-brand svg { width: 52px; height: auto; }
+  .card-brand b { display: block; font: 700 21px/1.1 var(--f-display); letter-spacing: -.01em; }
+  .card-brand small { display: block; margin-top: 5px; font: 600 11.5px/1 var(--f-body); letter-spacing: .18em; text-transform: uppercase; color: var(--ink-soft); }
+  .card-url { position: absolute; right: 64px; top: 64px; z-index: 5; font: 500 16px/1 var(--f-body); color: var(--ink-soft); }
+
+  /* HOME: the real hero, fitted to 1200 x 630 */
+  .home .heroB { position: absolute; inset: 0; min-height: 0; height: 630px; padding: 0; display: grid; place-items: center; }
+  .home .heroB__inner { padding: 0; margin-top: 46px; }
+  .home .heroB__title { font-size: 112px; }
+  .home .heroB__l1 { font-size: 40px; }
+  .home .heroB__sub { font-size: 20px; max-width: 640px; margin-top: 34px; }
+  .home .heroB__actions, .home .heroB__resume { display: none; }
+  .home .heroB__chip--wire { display: none; }
+
+  /* CASE STUDIES: same layout as before, with her V logo */
+  .case { font-family: var(--f-body); color: var(--ink); }
+  .case .dots { position: absolute; width: 230px; height: 150px; background: radial-gradient(#e2672b 2px, transparent 2.5px) 0 0/18px 18px; opacity: .35; }
+  .case .copy { position: absolute; left: 64px; top: 175px; width: 520px; }
+  .case .card-eyebrow { font: 600 15px/1 var(--f-body); letter-spacing: .18em; color: var(--orange-text); text-transform: uppercase; }
+  .case h1 { font: 800 62px/1.02 var(--f-display); letter-spacing: -.03em; margin-top: 18px; }
+  .case .line { margin-top: 20px; font: 400 21px/1.5 var(--f-body); color: var(--ink-soft); max-width: 520px; }
+  .case .shot { position: absolute; right: 64px; top: 64px; width: 520px; height: 502px; border-radius: 26px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(40,30,10,.55); }
+  .case .shot img { width: 100%; height: 100%; object-fit: cover; }
+  .case .by { position: absolute; left: 64px; bottom: 56px; font: 500 18px/1 var(--f-body); color: var(--ink-soft); }
+  .case .by span { font: 400 26px/1 Kalam, cursive; color: var(--orange-text); }
 </style></head>
 <body>
 <script>
   const k = (location.search.match(/card=(\w+)/) || [])[1] || "home";
+  const logo = `<svg viewBox="42.7 0 172.2 182" fill="none" aria-hidden="true">
+      <path d="M51.0999 8.3999H179.9V137.2H51.0999V8.3999Z" stroke-width="2.8" stroke="#111111"/>
+      <path d="M59.5 0H42.7V16.8H59.5V0Z" fill="#FF5A1F"/><path d="M188.3 0H171.5V16.8H188.3V0Z" fill="#FF5A1F"/><path d="M59.5 128.8H42.7V145.6H59.5V128.8Z" fill="#FF5A1F"/><path d="M188.3 128.8H171.5V145.6H188.3V128.8Z" fill="#FF5A1F"/>
+      <path d="M81.8999 42L115.5 106.4L149.1 42" stroke-width="16.8" stroke-miterlimit="12" stroke="#111111"/>
+      <path d="M182.7 137.2V176.4L192.5 166.6L199.5 182L207.9 178.5L200.9 163.1H214.9L182.7 137.2Z" fill="#111111"/></svg>`;
+  const brand = `<div class="card-brand">${logo}<div><b>Vishnupriya R</b><small>UI/UX Designer</small></div></div>`;
   const cases = {
     laundry: { img: "../assets/work/laundry.webp", title: "Laundry Loop", line: "Less coordination. More clarity." },
     period: { img: "../assets/work/period.webp", title: "Period Wellness App", line: "More than a tracker. A space to feel cared for." },
     ecommerce: { img: "../assets/work/ecommerce.webp", title: "Redesigning weaveskart.com", line: "E-commerce redesign with before and after comparisons." },
   };
-  const brand = `<div class="brand"><img src="../assets/img/logo.webp" alt=""><div><b>Vishnupriya R</b><small>UI/UX DESIGNER</small></div></div>`;
   if (k === "home") {
-    document.body.innerHTML = `<div class="dots" style="left:640px;top:40px"></div>${brand}
-      <div class="blob"></div><img class="avatar" src="../assets/avatar/hero-still.webp" alt="">
-      <div class="copy"><p class="hi">Hi, I’m</p><h1>Vishnupriya R</h1><span class="role">UI/UX Designer</span>
-      <p class="line">Turning ideas into simple, thoughtful digital experiences.</p></div>`;
+    document.body.className = "home";
+    // the homepage hero, word for word (buttons and the resume link are left out of the picture)
+    document.body.innerHTML = `${brand}<p class="card-url">vishnupriya1001.github.io</p>
+    <section class="heroB is-in">
+      <div class="heroB__dots" aria-hidden="true"></div>
+      <div class="heroB__spot" aria-hidden="true"></div>
+      <div class="heroB__chips" aria-hidden="true">
+        <div class="heroB__chip heroB__chip--palette"><span class="heroB__sw" style="--c:#f9a31c"></span><span class="heroB__sw" style="--c:#e2672b"></span><span class="heroB__sw" style="--c:#0a0a0a"></span><span class="heroB__chip-label">Palette</span></div>
+        <div class="heroB__chip heroB__chip--type"><b>Aa</b><span><span class="heroB__chip-label">Typeface</span>Montserrat</span></div>
+        <div class="heroB__chip heroB__chip--wire"><i></i><i></i><i></i><span class="heroB__chip-btn"></span></div>
+        <div class="heroB__chip heroB__chip--note">sketch → prototype → refine</div>
+      </div>
+      <div class="heroB__inner">
+        <p class="heroB__status heroB__fade"><span class="heroB__dot" aria-hidden="true"></span>Open to UI/UX roles</p>
+        <h1 class="heroB__title">
+          <span class="heroB__l1"><span class="heroB__rise"><span class="heroB__pic"><img src="../assets/avatar/hero-face-round.webp" width="360" height="360" alt="" /></span>Hi, I’m Vishnupriya –</span></span>
+          <span class="heroB__l2"><span class="heroB__rise"><span class="heroB__sel">UI/UX <em>Designer.</em><span class="heroB__frame"><i></i><i></i><i></i><i></i></span><span class="heroB__cursor"><svg viewBox="182 137 33 45"><path d="M182.7 137.2V176.4L192.5 166.6L199.5 182L207.9 178.5L200.9 163.1H214.9L182.7 137.2Z"/></svg><span>Vishnupriya</span></span></span></span></span>
+        </h1>
+        <p class="heroB__sub heroB__fade">I listen to people first, then sketch, prototype and refine until every screen feels simple and easy to use.</p>
+      </div>
+    </section>`;
   } else {
     const c = cases[k];
     document.body.className = "case";
     document.body.innerHTML = `<div class="dots" style="left:470px;bottom:40px"></div>${brand}
       <div class="shot"><img src="${c.img}" alt=""></div>
-      <div class="copy"><p class="eyebrow">UX case study</p><h1>${c.title}</h1><p class="line">${c.line}</p></div>
+      <div class="copy"><p class="card-eyebrow">UX case study</p><h1>${c.title}</h1><p class="line">${c.line}</p></div>
       <p class="by">by <span>Vishnupriya R</span></p>`;
   }
 </script>
