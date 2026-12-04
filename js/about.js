@@ -334,7 +334,7 @@
     };
 
     // desktop only (phones and tablets get the vertical list instead)
-    gsap.matchMedia().add("(min-width: 1024px)", () => {
+    gsap.matchMedia().add("(min-width: 1200px)", () => {
       remeasure();
       const drive = () => Math.round(stage.offsetHeight * 2);     // how much scrolling the whole drive takes
       ScrollTrigger.create({ trigger: view, start: "top top", end: () => "+=" + drive(), pin: true, invalidateOnRefresh: true, onRefresh: remeasure });
